@@ -1,7 +1,9 @@
 import { z } from "zod";
 import { currentUser, unauthorized } from "@/lib/auth/session";
 import { guardGeneration, ipHashFor, recordGeneration } from "@/lib/budget/budget";
-import { DETAILS_MAX, GENRES, SETTING_MAX, suggestions, type GenreId } from "@/lib/cyo/genres";
+import { DETAILS_MAX, SETTING_MAX } from "@/lib/cyo/genres";
+import { StoryStartSchema, suggestions } from "@/lib/cyo/start";
+import { loadStartingPoint } from "@/lib/cyo/startingPoint";
 import { sseResponse } from "@/lib/http/sse";
 import { runGeneration } from "@/lib/llm/runGeneration";
 import { buildCyoOpeningPrompt } from "@/lib/prompts/cyoOpening";
@@ -10,28 +12,29 @@ import { serverStore } from "@/lib/server-store";
 import { cleanGeneratedText as clean } from "@/lib/text/clean";
 
 /**
- * POST /api/cyo/start → text/event-stream
+ * POST /api/cyo/start {genre | world, setting, details?} → text/event-stream
  *   {type:"redirect", reason, suggestions}  the idea needs a gentle redirect (never a scary error)
  *   {type:"delta", text} …                  the opening as it's written
  *   {type:"reset"}                          discard streamed text (a safer retry is coming)
  *   {type:"ready", title, story, summary, cast, choices}
  *   {type:"denied", reason} | {type:"error", code}
  */
-const BodySchema = z.object({
-  genre: z.enum(GENRES.map((g) => g.id) as [GenreId, ...GenreId[]]),
-  // Server-side limits mirror the client's (plus slack for whitespace).
-  setting: z
-    .string()
-    .trim()
-    .min(3)
-    .max(SETTING_MAX + 20),
-  details: z
-    .string()
-    .trim()
-    .max(DETAILS_MAX + 20)
-    .optional(),
-  sessionId: z.string().min(8).max(64),
-});
+const BodySchema = z
+  .object({
+    // Server-side limits mirror the client's (plus slack for whitespace).
+    setting: z
+      .string()
+      .trim()
+      .min(3)
+      .max(SETTING_MAX + 20),
+    details: z
+      .string()
+      .trim()
+      .max(DETAILS_MAX + 20)
+      .optional(),
+    sessionId: z.string().min(8).max(64),
+  })
+  .and(StoryStartSchema);
 
 export async function POST(request: Request) {
   const user = await currentUser();
@@ -39,7 +42,8 @@ export async function POST(request: Request) {
   const parsed = BodySchema.safeParse(await request.json().catch(() => null));
   if (!parsed.success)
     return Response.json({ type: "error", code: "bad_request" }, { status: 400 });
-  const { genre, setting, details, sessionId } = parsed.data;
+  const { setting, details, sessionId } = parsed.data;
+  const start = await loadStartingPoint(parsed.data);
 
   return sseResponse(async (send) => {
     // Budget and rate limits first: moderation is itself a paid call.
@@ -59,12 +63,12 @@ export async function POST(request: Request) {
     );
     if (!mod.ok) {
       if (mod.reason === "unavailable") send({ type: "error", code: "moderation_unavailable" });
-      else send({ type: "redirect", reason: mod.reason, suggestions: suggestions(genre) });
+      else send({ type: "redirect", reason: mod.reason, suggestions: suggestions(parsed.data) });
       return;
     }
     await recordGeneration(store, user.id);
 
-    const r = await runGeneration(buildCyoOpeningPrompt({ genre, setting, details }), {
+    const r = await runGeneration(buildCyoOpeningPrompt({ start, setting, details }), {
       sessionId,
       onText: (text) => send({ type: "delta", text }),
       onReset: () => send({ type: "reset" }),

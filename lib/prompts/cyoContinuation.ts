@@ -1,7 +1,7 @@
 import { z } from "zod";
 import { CHOICE_RULES } from "./choices";
-import { GENRE_GUIDE } from "./cyoOpening";
 import { AUDIENCE_AND_SAFETY, READING_LEVEL } from "./shared";
+import { startingPointBlock, type StartingPoint } from "./startingPoint";
 
 /**
  * Create Your Own: the next segment after a choice. Compact state only: a running summary (≤120
@@ -22,7 +22,7 @@ export type CyoContinuation = z.infer<typeof CyoContinuationSchema>;
 export type CyoPhase = "continue" | "ending";
 
 export interface CyoContinuationInput {
-  genre: string;
+  start: StartingPoint;
   summary: string;
   lastSegment: string;
   /** What the reader chose, or undefined when they just tapped "Keep reading". */
@@ -70,7 +70,7 @@ export function buildCyoContinuationPrompt(input: CyoContinuationInput) {
         ? "End this part with 2-3 choices."
         : "You may end with 2-3 choices, or with no choices if the story should simply continue one more part first.";
 
-  const user = `Genre: ${GENRE_GUIDE[input.genre] ?? input.genre}
+  const user = `${startingPointBlock(input.start)}
 ${perspective}
 
 <summary_so_far>${input.summary}</summary_so_far>

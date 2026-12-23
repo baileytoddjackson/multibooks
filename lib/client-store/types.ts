@@ -61,10 +61,13 @@ interface StoryBase {
   updatedAt: number;
 }
 
-/** A Create Your Own story (genre → setting → details). */
+/** A Create Your Own story (genre or book world → setting → details). */
 export interface CyoStory extends StoryBase {
   kind?: "create";
-  genre: string;
+  /** Every story has a genre or a world, never both. */
+  genre?: string;
+  /** The book whose world the story is set in. */
+  world?: BookId;
   setting: string;
   details?: string;
 }

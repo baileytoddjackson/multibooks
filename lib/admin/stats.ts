@@ -71,6 +71,7 @@ export interface Stats {
   styles: Breakdown[];
   funnel: Breakdown[];
   genres: Breakdown[];
+  worlds: Breakdown[];
   surpriseUseRate: number;
   redirects: Breakdown[];
   blocked: Breakdown[];
@@ -168,13 +169,17 @@ export async function getStats(store: ServerStore, f: StatsFilter, today: string
   );
 
   const step1 = ev(`type = 'stepper_step_completed' AND ${j.num("step")} = 1`);
-  const genres = (
-    await q(
-      `SELECT ${j.text("genre")} AS label, COUNT(*) AS value FROM events
+  /** What stories start from: a genre or a book's world, whichever `prop` names. */
+  const startsBy = async (prop: "genre" | "world") =>
+    (
+      await q(
+        `SELECT ${j.text(prop)} AS label, COUNT(*) AS value FROM events
        WHERE ${step1.sql} GROUP BY label ORDER BY value DESC`,
-      step1.args,
+        step1.args,
+      )
     )
-  ).map((r) => ({ label: String(r.label ?? "(none)"), value: num(r.value) }));
+      .filter((r) => r.label != null)
+      .map((r) => ({ label: String(r.label), value: num(r.value) }));
 
   const codeW = eventWhere({ ...f, sessionCode: undefined }, "session_code IS NOT NULL");
   const codes = (
@@ -240,7 +245,8 @@ export async function getStats(store: ServerStore, f: StatsFilter, today: string
     modes: await groupCount("mode_chosen", "mode"),
     styles: await groupCount("style_chosen", "style"),
     funnel,
-    genres,
+    genres: await startsBy("genre"),
+    worlds: await startsBy("world"),
     surpriseUseRate: num(surprise?.n) ? num(surprise?.s) / num(surprise?.n) : 0,
     redirects: await groupCount("cyo_redirected", "reason"),
     blocked: await groupCount("generation_blocked", "reason"),

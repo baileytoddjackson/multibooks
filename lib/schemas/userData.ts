@@ -51,14 +51,17 @@ const base = {
   updatedAt: Time,
 };
 
-export const CyoStorySchema: z.ZodType<CyoStory> = z.object({
-  ...base,
-  kind: z.literal("create").optional(),
-  segments: base.segments.min(1),
-  genre: Id,
-  setting: Text(400),
-  details: Text(400).optional(),
-});
+export const CyoStorySchema: z.ZodType<CyoStory> = z
+  .object({
+    ...base,
+    kind: z.literal("create").optional(),
+    segments: base.segments.min(1),
+    genre: Id.optional(),
+    world: BookIdSchema.optional(),
+    setting: Text(400),
+    details: Text(400).optional(),
+  })
+  .refine((s) => !s.genre !== !s.world, "A story needs a genre or a world, not both");
 
 export const AdventureStorySchema: z.ZodType<AdventureStory> = z.object({
   ...base,

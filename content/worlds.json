@@ -1,0 +1,110 @@
+[
+  {
+    "id": "alice",
+    "name": "Wonderland",
+    "blurb": "Talking animals, odd tea parties and rules that make no sense",
+    "guide": "Underground nonsense land. Animals and playing cards talk and take silly rules very seriously. Food and drink can change your size. Riddles, wordplay and upside-down logic are everywhere, and time can stop or run oddly. The Queen of Hearts shouts terrible orders, but nobody is really harmed.",
+    "settings": [
+      "A hall of locked doors, each one a different size",
+      "The Hatter's tea table, where it is always six o'clock",
+      "A mushroom forest where every bite changes your height",
+      "The Queen's croquet lawn, minutes before a big match",
+      "A school at the bottom of the sea run by a sad turtle",
+      "A rose garden where the flowers keep changing color",
+      "The White Rabbit's tidy little house, with the clocks missing",
+      "A crossroads where every signpost points to yesterday",
+      "A courtroom where the jury has forgotten what the trial is about",
+      "A kitchen where the pepper makes everyone tell the truth"
+    ]
+  },
+  {
+    "id": "odyssey",
+    "name": "The Odyssey's Greece",
+    "blurb": "Gods, giants and magic islands across a wide blue sea",
+    "guide": "Mythic ancient Greece: wooden ships, islands, palaces, feasts, songs and prophecies. Gods meddle in people's lives, often in disguise, and are called by the names used in this translation (Minerva, Neptune, Jove, Mercury; the hero is Ulysses). Guests must be welcomed kindly. Cleverness wins more often than strength. No modern technology.",
+    "settings": [
+      "A harbor on Ithaca as a strange ship arrives at dawn",
+      "An island where the wind is kept in a leather bag",
+      "A giant's cave full of enormous cheeses",
+      "The palace of a witch whose garden is full of tame lions",
+      "A small ship trying to sail past the Sirens",
+      "A feast where one of the guests is a god in disguise",
+      "A beach where a message from the sea god washes ashore",
+      "A mountain temple where the oracle has stopped speaking",
+      "The floating island of the king of the winds",
+      "A field where young heroes gather for a great archery contest"
+    ]
+  },
+  {
+    "id": "moby-dick",
+    "name": "The Whaling Seas",
+    "blurb": "Tall ships, wild storms and a legendary white whale",
+    "guide": "The 1840s: New England harbor towns and tall sailing ships on long voyages across the world's oceans, with crews from many countries. Lookouts, sea songs, omens, storms, fog and sailors' tales. A huge white whale, Moby Dick, is a legend every sailor whispers about. Treat whales as mighty and wondrous, and every sailor's culture with respect. Whale hunts are not described in detail.",
+    "settings": [
+      "A foggy harbor town the night before a long voyage",
+      "The top of a mast, where someone has just seen something white",
+      "A creaky inn full of sailors telling tall tales",
+      "A ship stuck in a sea with no wind at all",
+      "An island that isn't on any of the captain's charts",
+      "A stormy night with strange blue lights glowing on the masts",
+      "A young whale tangled near a ship, and a crew who can't agree",
+      "The captain's cabin, where a secret map is locked away",
+      "An empty ship drifting along with its lamps still lit",
+      "A calm bay where hundreds of whales have gathered"
+    ]
+  },
+  {
+    "id": "sherlock",
+    "name": "Sherlock's London",
+    "blurb": "Foggy streets, clever clues and puzzling cases",
+    "guide": "London and the English countryside around 1890: gas lamps, fog, horse-drawn cabs, steam trains, telegrams and newspapers. Mysteries are solved by noticing small details and reasoning fairly from clues the reader can see too. Sherlock Holmes and Dr. Watson live at Baker Street. Keep cases non-violent: thefts, disappearances, disguises, secrets. Nothing supernatural: there is always a real explanation.",
+    "settings": [
+      "Baker Street, on a night when Holmes is nowhere to be found",
+      "A foggy railway station where a suitcase has been swapped",
+      "A grand theatre where the star's necklace has vanished",
+      "A clock shop where every clock stopped at the same minute",
+      "A country house with a room nobody is allowed to enter",
+      "A busy market where a goose is hiding something valuable",
+      "A museum the morning after a painting was replaced by a copy",
+      "A riverside warehouse with fresh footprints but no doors open",
+      "A newspaper office that keeps getting messages in code",
+      "A traveling circus whose magician has really disappeared"
+    ]
+  },
+  {
+    "id": "treasure-island",
+    "name": "Treasure Island",
+    "blurb": "Pirates, secret maps and buried gold",
+    "guide": "The 1700s: seaside inns, sailing ships, pirates, coded maps and a hot, wild island with a stockade, a hill called the Spy-glass and hidden caves. Pirates are charming, sly and always changing sides, so trust is the big question. Danger comes from tricks, chases and close escapes. No modern technology.",
+    "settings": [
+      "A lonely seaside inn where a stranger has left a locked chest",
+      "The deck of a ship at night, with whispers coming from below",
+      "A hidden cave with one gold coin and fresh footprints",
+      "The top of Spy-glass Hill, with two ships in the bay",
+      "An old log fort in the middle of the island",
+      "A marooned sailor's hut full of strange inventions",
+      "A pirate ship drifting with nobody at the wheel",
+      "A noisy harbor where a parrot knows a secret",
+      "A swamp where half of a treasure map is buried",
+      "A lagoon where an old shipwreck appears at low tide"
+    ]
+  },
+  {
+    "id": "wizard-of-oz",
+    "name": "The Land of Oz",
+    "blurb": "Yellow brick roads, good witches and bright new friends",
+    "guide": "A bright fairyland of four countries, each with its favorite color: blue Munchkins in the east, yellow Winkies in the west, red Quadlings in the south, purple Gillikins in the north, with the green Emerald City in the middle. Yellow brick roads join them. Witches can be good or wicked, animals talk, and things made of straw, tin or china can be alive. As in the book, the magic shoes are silver. Friends usually already have the thing they are looking for.",
+    "settings": [
+      "A fork in the yellow brick road that wasn't there yesterday",
+      "The gates of the Emerald City, where the bell has gone silent",
+      "A field of sleepy red poppies at sunset",
+      "A tiny town where everyone is made of china",
+      "The forest where the trees grab at travellers",
+      "A Munchkin village on the morning of a grand festival",
+      "The empty castle of a wicked witch, with one light on",
+      "A workshop where a tinsmith builds friends out of scraps",
+      "The Wizard's old throne room, full of hidden levers",
+      "A purple valley where the Winged Monkeys have lost their way"
+    ]
+  }
+]

@@ -40,13 +40,19 @@ export const EventSchemas = {
   stepper_step_viewed: z.object({ step: z.number().int().min(1).max(3) }),
   stepper_step_completed: z.object({
     step: z.number().int().min(1).max(3),
+    /** Step 1 only: what the story starts from (one of the two). */
     genre: id.optional(),
+    world: id.optional(),
     usedSurprise: z.boolean().optional(),
     skipped: z.boolean().optional(),
   }),
-  create_completed: z.object({ genre: id }),
+  create_completed: z.object({ genre: id.optional(), world: id.optional() }),
   cyo_redirected: z.object({ reason: id }),
-  story_finished: z.object({ genre: id, turns: z.number().int().min(1).max(500) }),
+  story_finished: z.object({
+    genre: id.optional(),
+    world: id.optional(),
+    turns: z.number().int().min(1).max(500),
+  }),
   generation_blocked: z.object({
     context,
     reason: z.enum(["daily_budget", "session_limit", "rate_limited"]),
