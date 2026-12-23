@@ -60,6 +60,8 @@ Write the choice:
   different. Labels start with a verb, at most 12 words, no spoilers.
 - characterOptions: for each listed character who is actually present in this scene, exactly 2
   options written as what THAT character might do or notice. Only use the character ids given.
+  Playing as a character keeps to the book's own plot, so these options must fit inside what
+  really happens next: a way to meet the scene, never a new mystery, object or villain.
 - detourBrief for every option: at most 60 words describing where this choice leads: how the
   adventure's first page could go, and how it starts to change the story. Never describe the
   scene returning to what happens next in the original: from this choice on, the story is new.

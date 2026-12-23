@@ -83,6 +83,7 @@ function EntryChoiceBlock({
         cp={cp}
         view={view}
         disabled={starting}
+        inBookStory={style.style !== "direct"}
         onChoose={(option) => {
           setStarting(true);
           onStart({ option, view, ...style });

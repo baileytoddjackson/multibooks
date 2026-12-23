@@ -121,6 +121,8 @@ export const CharacterSchema = z.object({
   voiceNotes: z.string(),
   /** Chapter where this character first appears on the page. Not selectable before this. */
   firstAppearsChapter: z.number().int().positive(),
+  /** Last chapter this character has a part in, when that's well before the end of the book. */
+  lastAppearsChapter: z.number().int().positive().optional(),
   /** First person only for the book's own narrator; everyone else is close third person. */
   pov: z.enum(["first", "third"]),
 });

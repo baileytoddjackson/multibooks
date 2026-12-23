@@ -10,9 +10,7 @@
       "rejoinAt": "c001p032",
       "prompt": "The suitors are curious about the stranger who vanished. What should Telemachus do before bedtime?",
       "isIntro": true,
-      "availableCharacters": [
-        "telemachus"
-      ],
+      "availableCharacters": ["telemachus"],
       "plotOptions": [
         {
           "id": "p1",
@@ -55,11 +53,11 @@
           },
           {
             "id": "telemachus-2",
-            "label": "Tell the suitors plainly that the stranger was a god",
-            "detourBrief": "Telemachus stands and announces to the hall that the visitor was a goddess in disguise. The suitors laugh, then grow uneasy as the room falls silent. Telemachus feels braver but also worried about what they might do. He sits back down, and the feasting resumes with quieter voices, until he goes upstairs for the night.",
+            "label": "Slip away to his room and think about the voyage",
+            "detourBrief": "Telemachus leaves the singing behind and climbs to his room in the tower, with old Euryclea lighting the way. Lying awake, he goes over the advice the goddess gave him: call an assembly, face the suitors, and sail to look for news of his father.",
             "mustPreserve": [
               "Telemachus still does not know where his father is.",
-              "The suitors remain in the house overnight."
+              "The assembly is still planned for the morning."
             ]
           }
         ]

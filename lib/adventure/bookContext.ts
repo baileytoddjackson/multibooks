@@ -6,6 +6,7 @@ import { adventureAvailable, entryChoicePoint } from "@/lib/engine/bookAdventure
 import type { ChoicePoint } from "@/lib/schemas/adventure";
 import type { BookMeta, Character, Summaries } from "@/lib/schemas/content";
 import { buildOutline, type Beat } from "./outline";
+import { buildPlot, type Plot } from "./plot";
 
 export interface AdventureBookContext {
   book: BookMeta;
@@ -15,6 +16,16 @@ export interface AdventureBookContext {
   entry: ChoicePoint;
   /** The book's storyline after the entry chapter, as loose beats. */
   outline: Beat[];
+}
+
+/** The book's real plot from the entry choice on, for a reader playing as `character`. */
+export function plotFor(ctx: AdventureBookContext, character: Character, pages: number): Plot {
+  return buildPlot(ctx.summaries, {
+    fromChapter: ctx.entry.chapter,
+    pages,
+    excluded: EXCLUDED_CHAPTERS[ctx.book.id],
+    character,
+  });
 }
 
 /** Everything the adventure prompts need from a book's committed content, or undefined. */

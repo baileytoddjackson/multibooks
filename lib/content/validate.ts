@@ -95,6 +95,9 @@ export function validateBook(booksDir: string, bookId: string): ValidationReport
   const cast = check("characters", path.join(dir, "characters.json"), CharactersSchema, report);
   if (cast) {
     for (const c of cast.characters) {
+      if (c.lastAppearsChapter && c.lastAppearsChapter < c.firstAppearsChapter) {
+        report.errors.push(`character ${c.id}: lastAppearsChapter before firstAppearsChapter`);
+      }
       if (c.firstAppearsChapter > toc.chapters.length) {
         report.errors.push(`character ${c.id}: firstAppearsChapter beyond last chapter`);
       }

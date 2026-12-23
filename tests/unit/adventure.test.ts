@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { beatIndexFor, buildOutline, MAX_BEATS } from "@/lib/adventure/outline";
+import { buildPlot, plotPosition } from "@/lib/adventure/plot";
 import type { AdventureStory } from "@/lib/client-store/types";
 import { appendSegment, canUndo, undoLastChoice, wrapUpState } from "@/lib/cyo/story";
 import {
@@ -78,9 +79,11 @@ const cast = [
   {
     id: "alice",
     name: "Alice",
+    alsoKnownAs: [],
     oneLine: "A curious girl.",
     profile: "p",
     voiceNotes: "v",
+    firstAppearsChapter: 1,
     pov: "third",
   },
 ] as Character[];
@@ -170,6 +173,98 @@ describe("adventure prompts", () => {
     });
     expect(p.user).toContain("Write the ENDING");
     expect(p.mock().isEnding).toBe(true);
+  });
+});
+
+describe("the book's plot, for playing as a character", () => {
+  const chapters = Array.from({ length: 12 }, (_, i) => summary(i + 1));
+
+  it("gives every page a part, in order, covering every chapter once", () => {
+    for (const count of [1, 5, 12, 34, 136]) {
+      const all = Array.from({ length: count }, (_, i) => summary(i + 1));
+      const plot = buildPlot({ chapters: all }, { fromChapter: 1, pages: 24 });
+      const seen: string[] = [];
+      for (let page = 1; page <= plot.pages; page++) {
+        const at = plotPosition(plot, page)!;
+        expect(at.step).toBeGreaterThanOrEqual(1);
+        expect(at.step).toBeLessThanOrEqual(at.steps);
+        expect(at.isPastPlan).toBe(false);
+        if (at.step === 1) seen.push(at.part.events);
+      }
+      expect(seen).toEqual(plot.parts.map((p) => p.events));
+      expect(seen.join("\n").match(/^Chapter \d+/gm)).toHaveLength(count);
+    }
+  });
+
+  it("leaves out essays and excluded chapters, and stops where the character leaves the book", () => {
+    const mixed = [summary(1), summary(2, "essay"), summary(3), summary(4)];
+    const plot = buildPlot(
+      { chapters: mixed },
+      { fromChapter: 1, pages: 24, excluded: { 3: "too grim" } },
+    );
+    expect(plot.parts.map((p) => p.chapters)).toEqual([
+      [1, 1],
+      [4, 4],
+    ]);
+    const short = buildPlot(
+      { chapters },
+      { fromChapter: 1, pages: 24, character: { lastAppearsChapter: 1 } },
+    );
+    expect(short.parts).toHaveLength(1);
+    expect(short.pages).toBe(6); // a single chapter isn't stretched over 24 pages
+    expect(plotPosition(short, 7)!.isPastPlan).toBe(true);
+  });
+
+  const plot = buildPlot({ chapters }, { fromChapter: 1, pages: 24 });
+
+  it("opens inside the book's own scene, not on the option's invented detour", () => {
+    const p = buildAdventureOpeningPrompt({
+      book,
+      synopsis: "A girl falls into Wonderland.",
+      cast,
+      chapter: chapter as never,
+      cp,
+      option,
+      character: cast[0],
+      firstBeat: { chapters: [2, 2], events: "the pool of tears" },
+      plot: plotPosition(plot, 1),
+    });
+    expect(p.system).toContain("This is not a new\nstory");
+    expect(p.system).not.toContain("only a loose guide");
+    expect(p.user).toContain("AFTER THE CHOICE");
+    expect(p.user).not.toContain(option.detourBrief);
+    expect(p.user).not.toContain("this is a new story");
+    expect(p.user).not.toContain("the pool of tears");
+    expect(p.user).toContain("Chapter 1 summary.");
+    expect(p.user).toContain("page 1 of 2");
+  });
+
+  it("tells each page its events and what comes next, and only ends after the last part", () => {
+    const at = (page: number, phase: "continue" | "ending" = "continue") =>
+      buildAdventureContinuationPrompt({
+        book,
+        synopsis: "s",
+        cast,
+        character: cast[0],
+        summary: "s",
+        facts: [],
+        choicesSoFar: [],
+        recentPages: ["p"],
+        choice: "Drink the tea",
+        beat: { chapters: [7, 7], events: "loose beat" },
+        isFinalBeat: false,
+        plot: plotPosition(plot, page),
+        mustOfferChoices: true,
+        phase,
+      }).user;
+    expect(at(13)).toContain("<plot_for_this_page>\nChapter 7 ");
+    expect(at(13)).toContain("<plot_that_comes_next>\nChapter 8 ");
+    expect(at(13)).toContain("<reader_choice>Drink the tea</reader_choice>");
+    expect(at(13)).not.toContain("loose beat");
+    expect(at(13)).toContain("isEnding is false");
+    expect(at(24)).toContain("This is the last part of the plot.");
+    expect(at(25)).not.toContain("isEnding is false");
+    expect(at(24, "ending")).toContain("the book's own ending");
   });
 });
 
