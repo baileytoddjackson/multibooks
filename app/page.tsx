@@ -4,9 +4,10 @@ import { ContinueCard } from "@/components/dashboard/ContinueCard";
 import { SiteFooter } from "@/components/ui/SiteFooter";
 import { SiteHeader } from "@/components/ui/SiteHeader";
 import { BOOKS } from "@/lib/content/books";
+import type { BookId } from "@/lib/schemas/content";
 
-/** How many books "Start a new story" shows; the rest are on /books. */
-const FEATURED = 4;
+/** The books "Start a new story" shows, in order; the rest are on /books. */
+const FEATURED: BookId[] = ["alice", "odyssey", "wizard-of-oz", "sherlock"];
 
 export default function Dashboard() {
   return (
@@ -40,7 +41,7 @@ export default function Dashboard() {
               </Link>
             </div>
             <ul className="grid grid-cols-1 gap-6 sm:grid-cols-2 xl:grid-cols-4">
-              {BOOKS.slice(0, FEATURED).map((book) => (
+              {FEATURED.flatMap((id) => BOOKS.find((b) => b.id === id) ?? []).map((book) => (
                 <li key={book.id} className="flex">
                   <BookCard book={book} />
                 </li>

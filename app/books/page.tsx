@@ -15,10 +15,10 @@ export default function AllBooksPage() {
   );
   return (
     <>
-      <SiteHeader width="max-w-4xl" />
+      <SiteHeader />
 
       <main id="main" className="px-4 pt-8 pb-12 sm:px-8">
-        <div className="mx-auto max-w-4xl">
+        <div className="mx-auto max-w-6xl">
           <Link href="/" className="inline-flex min-h-11 items-center font-semibold">
             ← Home
           </Link>
