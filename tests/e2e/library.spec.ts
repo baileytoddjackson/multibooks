@@ -90,23 +90,42 @@ test("search, filters and sort narrow the list and stay in the URL", async ({
 test("rename, delete and resume from the library", async ({ page, context, baseURL }) => {
   await seedLibrary(context.request, baseURL!);
   await page.goto("/library");
+  /** Opens a card's ⋯ menu and picks an item. */
+  const fromMenu = async (title: string, item: string) => {
+    const card = page.getByRole("article", { name: title });
+    await card.getByRole("button", { name: `More options for ${title}` }).click();
+    await card.getByRole("button", { name: item, exact: true }).click();
+  };
 
-  await page.getByRole("button", { name: "Rename Mia and the Bell" }).click();
+  // The ⋯ menu: books read as written can only be removed; Escape closes it.
+  const aliceMenu = page.getByRole("button", {
+    name: "More options for Alice's Adventures in Wonderland",
+  });
+  await aliceMenu.click();
+  await expect(aliceMenu).toHaveAttribute("aria-expanded", "true");
+  const aliceCard = page.getByRole("article", { name: "Alice's Adventures in Wonderland" });
+  await expect(aliceCard.getByRole("button", { name: "Remove", exact: true })).toBeVisible();
+  await expect(aliceCard.getByRole("button", { name: "Rename", exact: true })).toHaveCount(0);
+  await page.keyboard.press("Escape");
+  await expect(aliceCard.getByRole("button", { name: "Remove", exact: true })).toHaveCount(0);
+  await expect(aliceMenu).toBeFocused();
+
+  await fromMenu("Mia and the Bell", "Rename");
   await page.getByLabel("New title").fill("The Bell at Midnight");
   await page.getByRole("button", { name: "Save" }).click();
   await expect(page.getByRole("article", { name: "The Bell at Midnight" })).toBeVisible();
 
   // Deleting asks first; "Keep it" changes nothing.
-  await page.getByRole("button", { name: "Delete Ahab's Second Chance" }).click();
+  await fromMenu("Ahab's Second Chance", "Delete");
   await page.getByRole("button", { name: "Keep it" }).click();
   await expect(page.getByRole("article", { name: "Ahab's Second Chance" })).toBeVisible();
-  await page.getByRole("button", { name: "Delete Ahab's Second Chance" }).click();
+  await fromMenu("Ahab's Second Chance", "Delete");
   await expect(page.getByRole("button", { name: "Delete", exact: true })).toBeFocused();
   await page.getByRole("button", { name: "Delete", exact: true }).click();
   await expect(page.getByRole("article", { name: "Ahab's Second Chance" })).toHaveCount(0);
 
   // Books read as written can be removed too (their place is forgotten).
-  await page.getByRole("button", { name: "Remove Alice's Adventures in Wonderland" }).click();
+  await fromMenu("Alice's Adventures in Wonderland", "Remove");
   await page.getByRole("button", { name: "Remove", exact: true }).click();
   await expect(page.getByText("3 items")).toBeVisible();
 

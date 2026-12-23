@@ -2,8 +2,9 @@
 
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
-import { useEffect, useId, useRef, useState } from "react";
+import { useCallback, useEffect, useId, useRef, useState } from "react";
 import { CoverArt } from "@/components/dashboard/CoverArt";
+import { useDismiss } from "@/components/ui/useDismiss";
 import { getStore, notifyStoreChanged, useStoreStatus, useStoreVersion } from "@/lib/client-store";
 import { BOOKS, getBook } from "@/lib/content/books";
 import { renameStory } from "@/lib/cyo/story";
@@ -213,9 +214,16 @@ export function LibraryView() {
 function EntryCard({ entry: e }: { entry: LibraryEntry }) {
   const [renaming, setRenaming] = useState(false);
   const [confirming, setConfirming] = useState(false);
+  const [menuOpen, setMenuOpen] = useState(false);
   const renameRef = useRef<HTMLInputElement>(null);
   const confirmRef = useRef<HTMLButtonElement>(null);
+  const menuRootRef = useRef<HTMLDivElement>(null);
+  const menuButtonRef = useRef<HTMLButtonElement>(null);
+  const closeMenu = useCallback(() => setMenuOpen(false), []);
+  useDismiss(menuOpen, closeMenu, menuRootRef, menuButtonRef);
   const titleId = useId();
+  const menuId = useId();
+  const removeWord = e.mode === "canon" ? "Remove" : "Delete";
   const book = e.bookId ? getBook(e.bookId) : undefined;
 
   useEffect(() => {
@@ -240,9 +248,57 @@ function EntryCard({ entry: e }: { entry: LibraryEntry }) {
   return (
     <article
       aria-labelledby={titleId}
-      className="flex w-full flex-col gap-3 rounded-[var(--radius-card)] bg-card p-4 ring-1 ring-line"
+      className="relative flex w-full flex-col gap-3 rounded-[var(--radius-card)] bg-card p-4 ring-1 ring-line"
       data-testid="library-entry"
     >
+      {!renaming && !confirming && (
+        <div ref={menuRootRef} className="absolute top-2 right-2 z-10">
+          <button
+            ref={menuButtonRef}
+            type="button"
+            aria-label={`More options for ${e.title}`}
+            aria-expanded={menuOpen}
+            aria-controls={menuId}
+            onClick={() => setMenuOpen((o) => !o)}
+            className="flex min-h-11 min-w-11 items-center justify-center rounded-full text-ink-soft hover:bg-paper-deep hover:text-ink"
+          >
+            <svg viewBox="0 0 20 20" className="h-5 w-5" aria-hidden="true">
+              <circle cx="4" cy="10" r="1.8" fill="currentColor" />
+              <circle cx="10" cy="10" r="1.8" fill="currentColor" />
+              <circle cx="16" cy="10" r="1.8" fill="currentColor" />
+            </svg>
+          </button>
+          {menuOpen && (
+            <div
+              id={menuId}
+              className="absolute right-0 mt-1 flex w-44 flex-col gap-1 rounded-2xl bg-card p-2 shadow-[var(--shadow-page)] ring-1 ring-line"
+            >
+              {e.renamable && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    setMenuOpen(false);
+                    setRenaming(true);
+                  }}
+                  className="min-h-11 rounded-xl px-3 text-left font-semibold hover:bg-paper-deep"
+                >
+                  Rename
+                </button>
+              )}
+              <button
+                type="button"
+                onClick={() => {
+                  setMenuOpen(false);
+                  setConfirming(true);
+                }}
+                className="min-h-11 rounded-xl px-3 text-left font-semibold text-coral-strong hover:bg-paper-deep"
+              >
+                {removeWord}
+              </button>
+            </div>
+          )}
+        </div>
+      )}
       <div className="flex items-start gap-4">
         <CoverArt
           id={`lib-${e.key.replace(/[^a-z0-9-]/gi, "")}`}
@@ -251,7 +307,7 @@ function EntryCard({ entry: e }: { entry: LibraryEntry }) {
           motif={book?.cover.motif ?? "quill"}
           className="h-20 w-20 shrink-0 rounded-xl"
         />
-        <div className="flex min-w-0 flex-1 flex-col gap-1">
+        <div className="flex min-w-0 flex-1 flex-col gap-1 pr-10">
           {renaming ? (
             <form
               className="flex flex-wrap items-center gap-2"
@@ -322,7 +378,7 @@ function EntryCard({ entry: e }: { entry: LibraryEntry }) {
       {confirming ? (
         <div
           role="group"
-          aria-label={`Delete ${e.title}?`}
+          aria-label={`${removeWord} ${e.title}?`}
           className="flex flex-wrap items-center gap-2 rounded-xl bg-coral/10 p-3"
         >
           <p className="flex-1 text-sm">
@@ -336,7 +392,7 @@ function EntryCard({ entry: e }: { entry: LibraryEntry }) {
             onClick={remove}
             className="min-h-11 rounded-full bg-coral-strong px-4 font-semibold text-white"
           >
-            {e.mode === "canon" ? "Remove" : "Delete"}
+            {removeWord}
           </button>
           <button
             type="button"
@@ -356,24 +412,6 @@ function EntryCard({ entry: e }: { entry: LibraryEntry }) {
             >
               {e.finished ? "Open" : "Resume"}
             </Link>
-            {e.renamable && (
-              <button
-                type="button"
-                onClick={() => setRenaming(true)}
-                aria-label={`Rename ${e.title}`}
-                className="min-h-11 rounded-full px-4 font-semibold ring-2 ring-line hover:bg-paper-deep"
-              >
-                Rename
-              </button>
-            )}
-            <button
-              type="button"
-              onClick={() => setConfirming(true)}
-              aria-label={`${e.mode === "canon" ? "Remove" : "Delete"} ${e.title}`}
-              className="min-h-11 rounded-full px-4 font-semibold text-coral-strong ring-2 ring-line hover:bg-paper-deep"
-            >
-              {e.mode === "canon" ? "Remove" : "Delete"}
-            </button>
           </div>
         )
       )}

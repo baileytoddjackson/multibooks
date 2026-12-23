@@ -96,7 +96,9 @@ test("library (empty and with stories)", async ({ page, context, baseURL }) => {
   await page.reload();
   await expect(page.getByTestId("library-entry")).toHaveCount(1);
   await expectAccessible(page, "library");
-  await page.getByRole("button", { name: /^Remove / }).click();
+  await page.getByRole("button", { name: /^More options for / }).click();
+  await expectAccessible(page, "library card menu open");
+  await page.getByRole("button", { name: "Remove", exact: true }).click();
   await expectAccessible(page, "library delete confirmation");
 });
 
