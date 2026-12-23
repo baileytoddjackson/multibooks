@@ -1,6 +1,7 @@
 import { z } from "zod";
-import { loadAdventureBook } from "@/lib/adventure/bookContext";
+import { loadAdventureBook, plotFor } from "@/lib/adventure/bookContext";
 import { beatIndexFor } from "@/lib/adventure/outline";
+import { plotPosition } from "@/lib/adventure/plot";
 import { currentUser, unauthorized } from "@/lib/auth/session";
 import { guardGeneration, ipHashFor, recordGeneration } from "@/lib/budget/budget";
 import { env } from "@/lib/env";
@@ -76,6 +77,10 @@ export async function POST(request: Request) {
     const character =
       b.style && b.style !== "direct" ? ctx.cast.find((c) => c.id === b.characterId) : undefined;
 
+    // Playing as a character keeps to the book's own plot; directing the story branches freely.
+    const plot =
+      character && plotPosition(plotFor(ctx, character, ADVENTURE_SOFT_TURN_CAP), b.turn);
+
     const r = await runGeneration(
       buildAdventureContinuationPrompt({
         book: ctx.book,
@@ -89,6 +94,7 @@ export async function POST(request: Request) {
         choice: b.choice,
         beat: ctx.outline[beat],
         isFinalBeat: beat === ctx.outline.length - 1,
+        plot,
         mustOfferChoices: b.mustOfferChoices,
         phase,
       }),
@@ -103,7 +109,9 @@ export async function POST(request: Request) {
       },
     );
     if (!r) return send({ type: "error", code: "failed" });
-    const isEnding = phase === "ending" || r.data.isEnding;
+    // The book's plot can't end before all of it has been told.
+    const mayEnd = !plot || plot.isPastPlan;
+    const isEnding = phase === "ending" || (r.data.isEnding && mayEnd);
     send({
       type: "ready",
       story: clean(r.data.story),

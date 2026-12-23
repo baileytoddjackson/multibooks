@@ -109,7 +109,12 @@ All of these accept `--book alice|odyssey|moby-dick|sherlock|treasure-island|wiz
 
 ## Adventure Mode
 
-Every book can be read two ways: **as written**, or as an **adventure**.
+Every book can be read two ways: **as written**, or as an **adventure**. How closely an adventure
+keeps to the book depends on how the reader chooses to play:
+
+- **Direct the story** starts a new story in the book's world. The book is only a loose guide.
+- **Be a character** (and **Both**) stays inside the book's own story. The plot, places and people
+  are the book's; the reader's choices shape how their character meets each event.
 
 1. The reader reads the book's real opening until its entry choice (`adventure-map.json`), picks
    how to play (direct the story, be a character, or both), and makes a choice. The choice says
@@ -117,14 +122,21 @@ Every book can be read two ways: **as written**, or as an **adventure**.
 2. That creates an Adventure Mode story (saved to the account like Create Your Own stories) and
    opens it at `/story/[id]`. From here on every page is generated, and nothing leads back to the
    original text. Undo works within the adventure, but never past its first page.
-3. Each page's prompt (`lib/prompts/adventure.ts`) puts **the adventure first**: a running summary
+3. When **directing the story**, each page's prompt (`lib/prompts/adventure.ts`) puts **the adventure first**: a running summary
    (150 words or fewer), up to 12 established facts, every choice made, and the last two pages, all
    saved with the story so it can be resumed any time. **The book is the premise**: its synopsis,
    cast, the author's voice, and one "beat" of its storyline as a loose guide
    (`lib/adventure/outline.ts` groups the chapters after the opening into up to 12 beats, paced
    across `ADVENTURE_SOFT_TURN_CAP` pages). The prompt tells the model to borrow the book's big
    moments when they fit and follow the adventure when they don't.
-4. `ADVENTURE_SOFT_TURN_CAP` (24) offers "Ready to write the ending?" and
+4. When **playing as a character**, the prompt follows **the book's plot** instead.
+   `lib/adventure/plot.ts` spreads the chapter summaries from the entry choice to the end of the
+   book across `ADVENTURE_SOFT_TURN_CAP` pages, and each page is told which events it must tell and
+   what comes next. The first page also gets the original text after the choice, and the option's
+   `detourBrief` isn't used. If the character isn't in a scene, the page shows what they're doing
+   meanwhile. `lastAppearsChapter` in `characters.json` ends the plot early for a character who
+   leaves the book (Irene Adler). Chapters in `EXCLUDED_CHAPTERS` are passed over.
+5. `ADVENTURE_SOFT_TURN_CAP` (24) offers "Ready to write the ending?" and
    `ADVENTURE_HARD_TURN_CAP` (30) forces it. A page costs about $0.001 with Haiku 5.5, so a full
    adventure is roughly $0.03.
 

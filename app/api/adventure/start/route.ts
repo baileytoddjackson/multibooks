@@ -1,9 +1,11 @@
 import { z } from "zod";
-import { loadAdventureBook } from "@/lib/adventure/bookContext";
+import { loadAdventureBook, plotFor } from "@/lib/adventure/bookContext";
+import { plotPosition } from "@/lib/adventure/plot";
 import { currentUser, unauthorized } from "@/lib/auth/session";
 import { guardGeneration, ipHashFor, recordGeneration } from "@/lib/budget/budget";
 import { loadChapter } from "@/lib/content/load";
 import { choiceView } from "@/lib/engine/bookAdventure";
+import { env } from "@/lib/env";
 import { sseResponse } from "@/lib/http/sse";
 import { runGeneration } from "@/lib/llm/runGeneration";
 import { buildAdventureOpeningPrompt } from "@/lib/prompts/adventure";
@@ -77,6 +79,12 @@ export async function POST(request: Request) {
         option,
         character: view.perspective === "narrator" ? undefined : character,
         firstBeat: ctx.outline[0],
+        // Playing as a character keeps to the book's plot, even when the narrator has to tell the
+        // first scene because the character isn't in it.
+        plot:
+          b.style !== "direct" && character
+            ? plotPosition(plotFor(ctx, character, env().ADVENTURE_SOFT_TURN_CAP), 1)
+            : undefined,
       }),
       {
         sessionId: b.sessionId,

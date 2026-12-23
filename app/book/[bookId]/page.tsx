@@ -96,8 +96,8 @@ async function BookDetails({ params }: { params: PageProps<"/book/[bookId]">["pa
                   Adventure Mode <span aria-hidden="true">✦</span>
                 </span>
                 <span className="text-ink-soft">
-                  Start with the real opening, then make a choice and the story becomes yours: a new
-                  adventure that follows the book loosely, shaped by every choice you make.
+                  Start with the real opening, then jump in: live the book&apos;s story as one of
+                  its characters, or direct a new adventure shaped by every choice you make.
                 </span>
               </TrackedLink>
             ) : (

@@ -108,7 +108,7 @@ test("reading the original instead switches to the book as written", async ({ pa
   await expect(page.getByRole("button", { name: /Next (page|chapter)/ })).toBeEnabled();
 });
 
-test("be a character: pick a character and see their options", async ({ page }) => {
+test("be a character: their own options, and the story stays in the book", async ({ page }) => {
   await readToEntryChoice(page);
   await page.getByRole("radio", { name: /Be a character/ }).click();
   await page
@@ -117,8 +117,19 @@ test("be a character: pick a character and see their options", async ({ page }) 
     .first()
     .click();
   await page.getByRole("button", { name: "Let's go" }).click();
-  await expect(page.getByTestId("choice-prompt")).toBeVisible();
-  await expect(page.getByTestId("choice-prompt").getByRole("listitem")).toHaveCount(2);
+  const prompt = page.getByTestId("choice-prompt");
+  await expect(prompt).toContainText("you live the book's own story");
+  await expect(prompt.getByRole("listitem")).toHaveCount(2);
+  await prompt.getByRole("listitem").first().getByRole("button").click();
+
+  await expect(page.getByText("own story carries on here")).toBeVisible({
+    timeout: 15_000,
+  });
+  await page.getByTestId("cyo-choices").getByRole("button").first().click();
+  await expect(page.getByText("It went the way the book tells it.")).toBeVisible({
+    timeout: 15_000,
+  });
+  await expect(page.getByText("The book never went this way")).toHaveCount(0);
 });
 
 test("style picker works from the keyboard (one tab stop, arrow keys move)", async ({
