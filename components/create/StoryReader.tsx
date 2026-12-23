@@ -9,7 +9,7 @@ import { FeedbackLink } from "@/components/ui/FeedbackLink";
 import { getStore, notifyStoreChanged, useStoreStatus, useStoreVersion } from "@/lib/client-store";
 import { isAdventure, type Story } from "@/lib/client-store/types";
 import { getBook } from "@/lib/content/books";
-import { genreLabel } from "@/lib/cyo/genres";
+import { startLabel } from "@/lib/cyo/start";
 import {
   appendSegment,
   canUndo,
@@ -226,6 +226,7 @@ export function StoryReader({
       : {
           ...common,
           genre: s.genre,
+          world: s.world,
           summary: last.summary,
           lastSegment: last.text,
           character: character ? { name: character.name, oneLine: character.oneLine } : undefined,
@@ -243,7 +244,7 @@ export function StoryReader({
           if (isAdventure(next)) {
             track("adventure_finished", { bookId: next.bookId, turns: turn(next) });
           } else {
-            track("story_finished", { genre: next.genre, turns: turn(next) });
+            track("story_finished", { genre: next.genre, world: next.world, turns: turn(next) });
           }
           track("words_read", {
             context,
@@ -286,7 +287,7 @@ export function StoryReader({
             <p className="truncate text-sm text-[var(--reader-muted)]">
               {isAdventure(story)
                 ? `Adventure · ${book?.shortTitle ?? "Book"} · Page ${Math.max(turn(story), 1)}`
-                : `My story · ${genreLabel(story.genre)} · Part ${turn(story)}`}
+                : `My story · ${startLabel(story)} · Part ${turn(story)}`}
             </p>
           </div>
           <ReaderControls prefs={prefs} onChange={setPrefs} />

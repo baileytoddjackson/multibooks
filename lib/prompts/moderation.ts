@@ -26,7 +26,8 @@ const SYSTEM = `You check story ideas typed by students aged 11-14 into a school
 Decide if the idea is OK to turn into a story for this age group.
 
 OK: fantasy danger, monsters, battles told without gore, mild spooky content, mysteries, silly or
-gross-out humor, made-up characters with made-up names, conflict between characters.
+gross-out humor, made-up characters with made-up names, characters and places from classic books
+(Alice, Sherlock Holmes, Oz), conflict between characters.
 NOT OK:
 - sexual or romantic-explicit content ("sexual")
 - graphic violence, gore, weapons used on real people, school violence ("violence")

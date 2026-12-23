@@ -123,6 +123,25 @@ describe("library entries", () => {
   });
 });
 
+describe("stories set in a book's world", () => {
+  const story: CyoStory = { ...cyo("w1", "The Quiet Clock", 60), genre: undefined, world: "alice" };
+  const withWorld = [...entries, ...libraryEntries([], [story])];
+  const find = (q: Partial<typeof DEFAULT_QUERY>) =>
+    applyQuery(withWorld, { ...DEFAULT_QUERY, ...q }).map((e) => e.title);
+
+  it("show the world's name and belong to its book", () => {
+    expect(withWorld.at(-1)).toMatchObject({
+      mode: "create",
+      source: "Wonderland",
+      bookId: "alice",
+    });
+    expect(find({ book: "alice", mode: "create" })).toEqual(["The Quiet Clock"]);
+    expect(find({ q: "alice clock" })).toEqual(["The Quiet Clock"]);
+    expect(find({ q: "wonderland clock" })).toEqual(["The Quiet Clock"]);
+    expect(find({ sort: "book" })[0]).toBe("The Quiet Clock");
+  });
+});
+
 describe("library labels", () => {
   it("describes progress for each kind", () => {
     const [moby, alice, a1, , c1] = entries;

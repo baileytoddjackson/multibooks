@@ -5,8 +5,12 @@ import { useRouter } from "next/navigation";
 import { useEffect, useId, useRef, useState } from "react";
 import { track } from "@/lib/analytics/track";
 import { getStore, notifyStoreChanged } from "@/lib/client-store";
-import { DETAILS_MAX, GENRES, SETTING_MAX, surpriseSetting, type GenreId } from "@/lib/cyo/genres";
+import { CoverArt } from "@/components/dashboard/CoverArt";
+import { getBook } from "@/lib/content/books";
+import { DETAILS_MAX, GENRES, SETTING_MAX } from "@/lib/cyo/genres";
+import { surpriseSetting, type StoryStart } from "@/lib/cyo/start";
 import { createStory, type OpeningResult } from "@/lib/cyo/story";
+import { getWorld, WORLDS } from "@/lib/cyo/worlds";
 import { postSse } from "@/lib/http/sseClient";
 import { SLOW_DOWN_NOTE } from "@/lib/reader/notes";
 
@@ -18,7 +22,7 @@ type StartEvent =
   | { type: "denied"; reason: string; retryAfterSec?: number }
   | { type: "error"; code: string };
 
-const STEPS = ["Pick a genre", "Choose a setting", "Add details"] as const;
+const STEPS = ["Pick a genre or a world", "Choose a setting", "Add details"] as const;
 
 const REDIRECT_COPY: Record<string, string> = {
   personal_info:
@@ -38,10 +42,55 @@ function newId() {
     : Math.random().toString(36).slice(2);
 }
 
+const START_WITH = [
+  { value: "genre", label: "A genre" },
+  { value: "world", label: "A book's world" },
+] as const;
+
+/** One genre or world card: a radio button that fills the whole card. */
+function StartOption({
+  value,
+  checked,
+  onPick,
+  label,
+  blurb,
+  art,
+}: {
+  value: string;
+  checked: boolean;
+  onPick: () => void;
+  label: string;
+  blurb: string;
+  art: React.ReactNode;
+}) {
+  return (
+    <label
+      className={`relative flex min-h-16 cursor-pointer items-center gap-3 rounded-2xl px-4 py-3 ring-2 transition-colors has-[:focus-visible]:outline-3 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-plum ${
+        checked ? "bg-paper-deep ring-ink" : "ring-line hover:ring-ink/30"
+      }`}
+    >
+      <input
+        type="radio"
+        name="start"
+        value={value}
+        checked={checked}
+        onChange={onPick}
+        className="absolute inset-0 m-0 cursor-pointer appearance-none rounded-[inherit] opacity-0"
+      />
+      {art}
+      <span className="flex flex-col">
+        <span className="font-semibold">{label}</span>
+        <span className="text-sm text-ink-soft">{blurb}</span>
+      </span>
+    </label>
+  );
+}
+
 export function Stepper() {
   const router = useRouter();
   const [step, setStep] = useState(0);
-  const [genre, setGenre] = useState<GenreId | undefined>();
+  const [startWith, setStartWith] = useState<"genre" | "world">("genre");
+  const [picked, setPicked] = useState<StoryStart | undefined>();
   const [setting, setSetting] = useState("");
   const [recentSurprises, setRecentSurprises] = useState<string[]>([]);
   const [details, setDetails] = useState("");
@@ -65,7 +114,7 @@ export function Stepper() {
     if (n > step) {
       track("stepper_step_completed", {
         step: step + 1,
-        ...(step === 0 && genre ? { genre } : {}),
+        ...(step === 0 ? picked : {}),
         ...(step === 1 ? { usedSurprise: recentSurprises.includes(setting) } : {}),
       });
       track("stepper_step_viewed", { step: n + 1 });
@@ -74,9 +123,17 @@ export function Stepper() {
     requestAnimationFrame(() => headingRef.current?.focus());
   };
 
+  /** Picks a genre or world. A surprise setting from the last pick wouldn't fit, so it goes. */
+  const pickStart = (next: StoryStart | undefined) => {
+    setPicked(next);
+    setRedirect(null);
+    if (recentSurprises.includes(setting)) setSetting("");
+    setRecentSurprises([]);
+  };
+
   const surprise = () => {
-    if (!genre) return;
-    const pick = surpriseSetting(genre, recentSurprises);
+    if (!picked) return;
+    const pick = surpriseSetting(picked, recentSurprises);
     setSetting(pick);
     setRecentSurprises((r) => [...r.slice(-10), pick]);
   };
@@ -84,14 +141,14 @@ export function Stepper() {
   const [note, setNote] = useState<string | undefined>();
 
   const start = async (attempt = 0) => {
-    if (!genre) return;
+    if (!picked) return;
     if (attempt === 0) track("stepper_step_completed", { step: 3, skipped: !details.trim() });
     setNote(undefined);
     setPhase("writing");
     setStreamText("");
     setRedirect(null);
     const sessionId = getStore().getSession().anonId;
-    const input = { genre, setting: setting.trim(), details: details.trim() || undefined };
+    const input = { ...picked, setting: setting.trim(), details: details.trim() || undefined };
     let text = "";
     let done = false;
     try {
@@ -100,7 +157,7 @@ export function Stepper() {
         else if (ev.type === "reset") setStreamText((text = ""));
         else if (ev.type === "ready") {
           done = true;
-          track("create_completed", { genre });
+          track("create_completed", picked);
           const story = createStory(newId(), input, ev);
           getStore().saveStory(story);
           notifyStoreChanged();
@@ -200,7 +257,8 @@ export function Stepper() {
     );
   }
 
-  const canNext = step === 0 ? !!genre : step === 1 ? setting.trim().length >= 3 : true;
+  const world = picked?.world ? getWorld(picked.world) : undefined;
+  const canNext = step === 0 ? !!picked : step === 1 ? setting.trim().length >= 3 : true;
 
   return (
     <div className="mx-auto max-w-2xl">
@@ -236,33 +294,75 @@ export function Stepper() {
                 What kind of story do you want to tell?
               </h1>
             </legend>
-            <div className="mt-6 grid grid-cols-1 gap-3 sm:grid-cols-2">
-              {GENRES.map((g) => (
+            <div
+              role="radiogroup"
+              aria-label="Start with"
+              className="mt-5 grid grid-cols-2 gap-1 rounded-full bg-paper-deep p-1"
+            >
+              {START_WITH.map((o) => (
                 <label
-                  key={g.id}
-                  className={`relative flex min-h-16 cursor-pointer items-center gap-3 rounded-2xl px-4 py-3 ring-2 transition-colors has-[:focus-visible]:outline-3 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-plum ${
-                    genre === g.id ? "bg-paper-deep ring-ink" : "ring-line hover:ring-ink/30"
-                  }`}
+                  key={o.value}
+                  className="flex min-h-11 cursor-pointer items-center justify-center rounded-full px-3 text-center font-semibold has-[:checked]:bg-ink has-[:checked]:text-paper has-[:focus-visible]:outline-3 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-plum"
                 >
                   <input
                     type="radio"
-                    name="genre"
-                    value={g.id}
-                    checked={genre === g.id}
-                    onChange={() => setGenre(g.id)}
-                    className="absolute inset-0 m-0 cursor-pointer appearance-none rounded-[inherit] opacity-0"
+                    name="start-with"
+                    value={o.value}
+                    checked={startWith === o.value}
+                    onChange={() => {
+                      setStartWith(o.value);
+                      pickStart(undefined);
+                    }}
+                    className="sr-only"
                   />
-                  <span
-                    aria-hidden="true"
-                    className="h-8 w-8 shrink-0 rounded-full"
-                    style={{ background: g.color }}
-                  />
-                  <span className="flex flex-col">
-                    <span className="font-semibold">{g.label}</span>
-                    <span className="text-sm text-ink-soft">{g.blurb}</span>
-                  </span>
+                  {o.label}
                 </label>
               ))}
+            </div>
+            <p className="mt-3 text-ink-soft">
+              {startWith === "genre"
+                ? "Pick a kind of story, then invent the place."
+                : "Tell a brand-new story in the world of a book from the library. No need to have read it."}
+            </p>
+            <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2">
+              {startWith === "genre"
+                ? GENRES.map((g) => (
+                    <StartOption
+                      key={g.id}
+                      value={g.id}
+                      checked={picked?.genre === g.id}
+                      onPick={() => pickStart({ genre: g.id })}
+                      label={g.label}
+                      blurb={g.blurb}
+                      art={
+                        <span
+                          aria-hidden="true"
+                          className="h-8 w-8 shrink-0 rounded-full"
+                          style={{ background: g.color }}
+                        />
+                      }
+                    />
+                  ))
+                : WORLDS.map((w) => {
+                    const cover = getBook(w.id)!.cover;
+                    return (
+                      <StartOption
+                        key={w.id}
+                        value={w.id}
+                        checked={picked?.world === w.id}
+                        onPick={() => pickStart({ world: w.id })}
+                        label={w.name}
+                        blurb={w.blurb}
+                        art={
+                          <CoverArt
+                            id={`world-${w.id}`}
+                            {...cover}
+                            className="h-14 w-14 shrink-0 rounded-xl"
+                          />
+                        }
+                      />
+                    );
+                  })}
             </div>
           </fieldset>
         )}
@@ -274,10 +374,12 @@ export function Stepper() {
               tabIndex={-1}
               className="font-display text-3xl font-semibold focus:outline-none"
             >
-              Where does your story happen?
+              {world ? `Where in ${world.name} does it begin?` : "Where does your story happen?"}
             </h1>
             <p className="mt-2 text-ink-soft">
-              Describe a place in a few words, or let us surprise you.
+              {world
+                ? "It's a brand-new story, so you can go anywhere in this world. Describe a place in a few words, or let us surprise you."
+                : "Describe a place in a few words, or let us surprise you."}
             </p>
             {redirect && (
               <div role="status" className="mt-4 rounded-2xl bg-[#FBEBC6] p-4 text-[#5B3D00]">
@@ -308,7 +410,7 @@ export function Stepper() {
               onChange={(e) => setSetting(e.target.value.slice(0, SETTING_MAX))}
               maxLength={SETTING_MAX}
               rows={2}
-              placeholder="e.g. A lighthouse made of glass on a stormy island"
+              placeholder={`e.g. ${world?.settings[0] ?? "A lighthouse made of glass on a stormy island"}`}
               className="mt-2 w-full resize-none rounded-2xl border-2 border-line bg-paper px-4 py-3 text-lg"
               aria-describedby={`${settingId}-count`}
             />

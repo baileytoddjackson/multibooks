@@ -44,6 +44,7 @@ async function seed(store: ServerStore) {
     ev("s2", "create_started", {}, "LIB-OCT20"),
     ev("s2", "stepper_step_viewed", { step: 1 }, "LIB-OCT20"),
     ev("s2", "stepper_step_completed", { step: 1, genre: "mystery" }, "LIB-OCT20"),
+    ev("s2", "stepper_step_completed", { step: 1, world: "alice" }, "LIB-OCT20"),
     ev("s2", "stepper_step_viewed", { step: 2 }, "LIB-OCT20"),
     ev("s2", "stepper_step_completed", { step: 2, usedSurprise: true }, "LIB-OCT20"),
     ev("s2", "stepper_step_viewed", { step: 3 }, "LIB-OCT20"),
@@ -95,6 +96,7 @@ describe.each(BACKENDS)("admin stats on $name", ({ make }) => {
     expect(s.styles).toEqual([{ label: "character", value: 1 }]);
     expect(s.funnel.map((f) => f.value)).toEqual([1, 1, 1, 1, 0]);
     expect(s.genres).toEqual([{ label: "mystery", value: 1 }]);
+    expect(s.worlds).toEqual([{ label: "alice", value: 1 }]);
     expect(s.surpriseUseRate).toBe(1);
     expect(s.totalCost).toBeCloseTo(0.0012, 6);
     expect(s.todaySpend).toBeCloseTo(0.0012, 6);

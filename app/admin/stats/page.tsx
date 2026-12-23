@@ -251,6 +251,9 @@ async function Gate({ searchParams }: { searchParams: PageProps<"/admin/stats">[
         <Panel title="Genres picked">
           <BarList rows={s.genres} labelFor={label} />
         </Panel>
+        <Panel title="Book worlds picked" note="Create Your Own stories set in a book's world">
+          <BarList rows={s.worlds} labelFor={label} />
+        </Panel>
         <Panel title="Ideas redirected by safety checks">
           <BarList rows={s.redirects} labelFor={label} empty="None" />
         </Panel>

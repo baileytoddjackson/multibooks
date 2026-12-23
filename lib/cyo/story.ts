@@ -1,3 +1,4 @@
+import type { StoryStart } from "./start";
 import type {
   CyoCastMember,
   CyoStory,
@@ -44,7 +45,7 @@ function slug(name: string, taken: Set<string>): string {
 
 export function createStory(
   id: string,
-  input: { genre: string; setting: string; details?: string },
+  input: StoryStart & { setting: string; details?: string },
   opening: OpeningResult,
   now = Date.now(),
 ): CyoStory {
@@ -57,7 +58,7 @@ export function createStory(
   return {
     id,
     title: opening.title,
-    genre: input.genre,
+    ...(input.world ? { world: input.world } : { genre: input.genre }),
     setting: input.setting,
     details: input.details,
     segments: [{ text: opening.story, summary: opening.summary, choices: opening.choices }],
