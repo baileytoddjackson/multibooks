@@ -144,7 +144,8 @@ adventures, and their Create Your Own stories (`lib/library/entries.ts`).
   finished) and when it was last updated, with Resume, Rename (stories) and Delete (asks first;
   for a book read as written it forgets the reader's place).
 - The home page shows a single "Continue reading" card for the most recent book or story (with
-  "Jump back in"), "Start a new story" with up to four books and a "View all" link to `/books`
+  "Jump back in"), "Start a new story" with four featured books (`FEATURED` in
+  `app/page.tsx`) and a "View all" link to `/books`
   (every book, A–Z), and a "Create your own story" card. The signed-in email and Sign out are
   in the "Account" menu at the top right (which also holds My library on phones).
 
