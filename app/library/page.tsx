@@ -11,10 +11,10 @@ export const metadata: Metadata = { title: "My library" };
 export default function LibraryPage() {
   return (
     <>
-      <SiteHeader width="max-w-5xl" />
+      <SiteHeader />
 
       <main id="main" className="px-4 pt-8 pb-12 sm:px-8">
-        <div className="mx-auto max-w-5xl">
+        <div className="mx-auto max-w-6xl">
           <Link href="/" className="inline-flex min-h-11 items-center font-semibold">
             ← Back to the books
           </Link>
