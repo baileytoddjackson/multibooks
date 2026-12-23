@@ -20,7 +20,6 @@ export const BookMetaSchema = z.object({
   shortTitle: z.string(),
   author: z.string(),
   translator: z.string().optional(),
-  gutenbergId: z.number().int(),
   hook: z.string().max(100),
   difficulty: z.enum(["easy", "medium", "hard"]),
   length: z.enum(["short", "medium", "long"]),

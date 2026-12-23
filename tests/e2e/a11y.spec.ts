@@ -74,6 +74,9 @@ test("adventure: style picker, entry choice and adventure page", async ({ page }
 test("Create Your Own stepper and story", async ({ page }) => {
   await page.goto("/create");
   await expectAccessible(page, "stepper step 1");
+  await page.getByText("A book's world").click();
+  await expectAccessible(page, "stepper step 1, worlds");
+  await page.getByText("A genre", { exact: true }).click();
   await page.getByRole("radio", { name: /Adventure/ }).click();
   await page.getByRole("button", { name: "Next →" }).click();
   await page.getByRole("button", { name: /Surprise me/ }).click();

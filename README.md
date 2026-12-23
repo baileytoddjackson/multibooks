@@ -98,12 +98,13 @@ All of these accept `--book alice|odyssey|moby-dick|sherlock|treasure-island|wiz
    format in `scripts/clean-and-chunk.ts`.
 2. Create `content/books/<id>/meta.json` and `characters.json`, register the meta in
    `lib/content/books.ts`, and add the id to `BookIdSchema` in `lib/schemas/content.ts`.
-3. Run `content:fetch`, `content:chunk`, `content:summaries`, `content:maps` and
+3. Add the book's world to `content/worlds.json` for Create Your Own (a unit test fails without it).
+4. Run `content:fetch`, `content:chunk`, `content:summaries`, `content:maps` and
    `content:validate` with `--book <id>`. (`content:fetch` falls back to Gutenberg's official
    PGLAF mirror if the main site is down.)
-4. Until summaries and the adventure map come from the model (not placeholders), the book reads
+5. Until summaries and the adventure map come from the model (not placeholders), the book reads
    as written and its Adventure Mode shows "Coming soon".
-5. Read the generated entry choice before committing. It must come after 800-4,000 words of the
+6. Read the generated entry choice before committing. It must come after 800-4,000 words of the
    opening chapter (`content:validate` checks this), and its options should start a new story,
    not lead back to the original. Edit labels that don't suit the age group.
 
@@ -163,10 +164,18 @@ adventures, and their Create Your Own stories (`lib/library/entries.ts`).
 
 ## Create Your Own
 
-A 3-step stepper (genre → setting → optional details) starts a fully generated story.
+A 3-step stepper (genre or world → setting → optional details) starts a fully generated story.
+
+- **Start with a genre or a book's world.** A world is one of the library's books used as the
+  setting for a brand-new story: a new hero, the book's places, rules and time period, and maybe a
+  cameo from its characters, but never a retelling. Worlds are hand-written in
+  `content/worlds.json` (name, how the world works, and starting places), one per book. The
+  prompts add the book's synopsis and cast (`lib/prompts/startingPoint.ts`). In My library, these
+  stories show the book's cover and turn up when filtering by that book.
 
 - **Surprise Me is free.** It picks from `content/surprise-settings.json`: 8 genres × 52
-  hand-written, kid-safe settings. Edit that file to add or change ideas.
+  hand-written, kid-safe settings, or from the world's own places in `content/worlds.json`. Edit
+  those files to add or change ideas.
 - **Safety on the only free-text fields.** In order: length limits (120 and 280 characters), a
   personal-information filter (`lib/safety/piiPatterns.ts`), a word blocklist
   (`lib/safety/blocklist.ts`), then a cheap Claude check (`lib/prompts/moderation.ts`). Ideas that
@@ -233,6 +242,7 @@ All runtime prompts live in `lib/prompts/`, each a documented function that retu
 | `shared.ts`                                | Safety and reading-level rules included in every prompt |
 | `adventure.ts` + `characterPerspective.ts` | Adventure Mode (opening and each page after)            |
 | `cyoOpening.ts` / `cyoContinuation.ts`     | Create Your Own                                         |
+| `startingPoint.ts`                         | The genre or book world a Create Your Own story uses    |
 | `choices.ts`                               | Rules for generated choices                             |
 | `moderation.ts`                            | The stepper input check                                 |
 | `offline.ts`                               | Summaries and adventure maps (content scripts)          |

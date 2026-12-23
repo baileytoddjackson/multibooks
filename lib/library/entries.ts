@@ -1,6 +1,6 @@
 import { isAdventure, type BookProgress, type Story } from "@/lib/client-store/types";
 import { getBook } from "@/lib/content/books";
-import { genreLabel } from "@/lib/cyo/genres";
+import { startLabel } from "@/lib/cyo/start";
 import type { BookId } from "@/lib/schemas/content";
 
 /**
@@ -26,7 +26,7 @@ export interface LibraryEntry {
   id: string;
   title: string;
   bookId?: BookId;
-  /** Where it comes from: the book's short title, or a Create Your Own genre. */
+  /** Where it comes from: the book's short title, or a Create Your Own genre or world. */
   source: string;
   updatedAt: number;
   /** 0..1 through the book, for reading as written. */
@@ -77,7 +77,13 @@ export function libraryEntries(books: BookProgress[], stories: Story[]): Library
           bookId: s.bookId,
           source: getBook(s.bookId)?.shortTitle ?? s.bookId,
         }
-      : { ...base, mode: "create", source: genreLabel(s.genre) };
+      : {
+          ...base,
+          mode: "create",
+          // A story set in a book's world sits with that book when sorting and filtering.
+          bookId: s.world,
+          source: startLabel(s),
+        };
   });
   return [...canon, ...told];
 }
@@ -134,6 +140,9 @@ function fold(text: string): string {
     .toLowerCase();
 }
 
+/** The entry's book, or its genre when it has none. */
+const bookName = (e: LibraryEntry) => (e.bookId && getBook(e.bookId)?.shortTitle) || e.source;
+
 const byTitle = (a: LibraryEntry, b: LibraryEntry) =>
   fold(a.title).localeCompare(fold(b.title)) || b.updatedAt - a.updatedAt;
 const byRecent = (a: LibraryEntry, b: LibraryEntry) => b.updatedAt - a.updatedAt;
@@ -143,17 +152,17 @@ export function applyQuery(entries: LibraryEntry[], query: LibraryQuery): Librar
   const matches = entries.filter((e) => {
     if (query.mode !== "all" && e.mode !== query.mode) return false;
     if (query.book !== "all" && e.bookId !== query.book) return false;
-    const haystack = fold(`${e.title} ${e.source} ${MODE_LABELS[e.mode]}`);
+    const haystack = fold(`${e.title} ${e.source} ${bookName(e)} ${MODE_LABELS[e.mode]}`);
     return words.every((w) => haystack.includes(w));
   });
   const sorted = [...matches];
   if (query.sort === "title") sorted.sort(byTitle);
   else if (query.sort === "book") {
-    // Books A-Z, newest first within each; Create Your Own stories (no book) come last.
+    // Books A-Z, newest first within each; Create Your Own stories with no book come last.
     sorted.sort(
       (a, b) =>
         Number(!a.bookId) - Number(!b.bookId) ||
-        fold(a.source).localeCompare(fold(b.source)) ||
+        fold(bookName(a)).localeCompare(fold(bookName(b))) ||
         byRecent(a, b),
     );
   } else sorted.sort(byRecent);

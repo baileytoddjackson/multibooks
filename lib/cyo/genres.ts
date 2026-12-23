@@ -36,25 +36,8 @@ export function genreLabel(id: string): string {
   return GENRES.find((g) => g.id === id)?.label ?? id;
 }
 
-const SETTINGS = settings as Record<GenreId, string[]>;
-
-/** Free "Surprise Me": a random hand-written setting for the genre, avoiding recent picks. */
-export function surpriseSetting(
-  genre: GenreId,
-  avoid: string[] = [],
-  random = Math.random,
-): string {
-  const pool = SETTINGS[genre].filter((s) => !avoid.includes(s));
-  const list = pool.length ? pool : SETTINGS[genre];
-  return list[Math.floor(random() * list.length)];
-}
-
-/** A few settings to suggest when a kid's idea gets redirected. */
-export function suggestions(genre: GenreId, n = 3): string[] {
-  const out: string[] = [];
-  while (out.length < n) out.push(surpriseSetting(genre, out));
-  return out;
-}
+/** Hand-written settings for "Surprise Me", by genre. */
+export const SURPRISE_SETTINGS = settings as Record<GenreId, string[]>;
 
 export const SETTING_MAX = 120;
 export const DETAILS_MAX = 280;

@@ -86,3 +86,44 @@ test("setting input is length-limited", async ({ page }) => {
   await page.getByLabel("Setting").fill("x".repeat(200));
   await expect(page.getByText("120/120")).toBeVisible();
 });
+
+test("a story can start in a book's world", async ({ page }) => {
+  await page.goto("/create");
+  const next = page.getByRole("button", { name: /Next/ });
+  await page.getByRole("radio", { name: /Mystery/ }).click();
+  await page.getByText("A book's world").click();
+  // Switching between genres and worlds starts the pick again.
+  await expect(next).toBeDisabled();
+  await page.getByRole("radio", { name: /The Land of Oz/ }).click();
+  await next.click();
+
+  await expect(page.getByRole("heading", { name: /Where in The Land of Oz/ })).toBeVisible();
+  await page.getByRole("button", { name: /Surprise me/ }).click();
+  await expect(page.getByLabel("Setting")).not.toHaveValue("");
+
+  // A surprise from one world doesn't carry over to another.
+  await page.getByRole("button", { name: /Back/ }).click();
+  await page.getByRole("radio", { name: /Wonderland/ }).click();
+  await next.click();
+  await expect(page.getByLabel("Setting")).toHaveValue("");
+  await page.getByLabel("Setting").fill("A teapot as big as a house");
+  await next.click();
+
+  const start = page.waitForRequest("**/api/cyo/start");
+  await page.getByRole("button", { name: "Skip" }).click();
+  expect((await start).postDataJSON()).toMatchObject({ world: "alice" });
+  await expect(page).toHaveURL(/\/story\//, { timeout: 15_000 });
+  await expect(page.getByText("My story · Wonderland · Part 1")).toBeVisible();
+
+  // The world goes along with every later page too.
+  await page.getByRole("radio", { name: /Direct the story/ }).click();
+  await page.getByRole("button", { name: "Let's go" }).click();
+  const more = page.waitForRequest("**/api/cyo/continue");
+  await page.getByTestId("cyo-choices").getByRole("button").first().click();
+  expect((await more).postDataJSON()).toMatchObject({ world: "alice" });
+  await expect(page.getByText("Part 2")).toBeVisible({ timeout: 15_000 });
+
+  // Saved to the account with its world: it survives a reload and sits with the book.
+  await page.goto("/library?book=alice");
+  await expect(page.getByTestId("library-entry")).toContainText("Wonderland");
+});
