@@ -1,0 +1,45 @@
+{
+  "bookId": "wizard-of-oz",
+  "characters": [
+    {
+      "id": "dorothy",
+      "name": "Dorothy",
+      "alsoKnownAs": [],
+      "oneLine": "A kind, sensible girl from Kansas who only wants to get home.",
+      "profile": "Dorothy is an orphan who lives in Kansas with Aunt Em and Uncle Henry until a cyclone carries her house to the Land of Oz. She is friendly, practical and polite, and she stands up to anyone who hurts her friends. She is never far from her little dog, Toto. She enjoys the wonders of Oz, but she loves her home more than any of them.",
+      "voiceNotes": "Plain, polite and direct. Asks sensible questions and says what she thinks is fair. Talks to Toto as a friend.",
+      "firstAppearsChapter": 1,
+      "pov": "third"
+    },
+    {
+      "id": "scarecrow",
+      "name": "the Scarecrow",
+      "alsoKnownAs": ["Scarecrow"],
+      "oneLine": "A cheerful straw man who wants brains and has the best ideas.",
+      "profile": "The Scarecrow was made by a Munchkin farmer only a little while before Dorothy lifts him off his pole. He is stuffed with straw, never gets tired or hungry, and is afraid only of a lighted match. He thinks he is a fool because he has no brains, but he is usually the one who works out what to do.",
+      "voiceNotes": "Friendly, thoughtful and modest (\"I don't know anything. You see, I am stuffed\"). Reasons out loud, step by step, and is surprised when he is right.",
+      "firstAppearsChapter": 3,
+      "pov": "third"
+    },
+    {
+      "id": "tin-woodman",
+      "name": "the Tin Woodman",
+      "alsoKnownAs": ["Tin Woodman", "Tin Man"],
+      "oneLine": "A gentle man of tin who wants a heart and cries over beetles.",
+      "profile": "The Tin Woodman was once a man who chopped wood in the forest, until a wicked spell left him made entirely of tin. He carries a shining axe and an oil-can, because he rusts if he gets wet or cries. He believes he has no heart, yet he is the most tender-hearted of the friends and hates to hurt any living thing.",
+      "voiceNotes": "Soft-spoken, courteous and a little sad. Worries about others' feelings and about rust. Practical about building and chopping.",
+      "firstAppearsChapter": 5,
+      "pov": "third"
+    },
+    {
+      "id": "cowardly-lion",
+      "name": "the Cowardly Lion",
+      "alsoKnownAs": ["Lion", "Cowardly Lion"],
+      "oneLine": "A huge lion who thinks he is a coward but always protects his friends.",
+      "profile": "The Cowardly Lion has a mighty roar that frightens everyone, but his heart beats fast at any danger, so he believes he is a coward. He joins Dorothy to ask Oz for courage. Whenever his friends are in trouble he goes first, jumping wide ditches and facing fierce beasts even though he is afraid.",
+      "voiceNotes": "Big and gruff, then suddenly bashful. Admits his fears openly, sighs, wipes his eyes with the tip of his tail, and does the brave thing anyway.",
+      "firstAppearsChapter": 6,
+      "pov": "third"
+    }
+  ]
+}

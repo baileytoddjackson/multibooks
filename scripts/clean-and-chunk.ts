@@ -61,6 +61,49 @@ function firstBlock(text: string): { block: string; rest: string } {
   return m ? { block: m[1].trim(), rest: m[2] } : { block: text.trim(), rest: "" };
 }
 
+/** Lines of the songs in Treasure Island: the only indented blocks there that really are verse. */
+const TREASURE_ISLAND_SONG = /Yo-ho-ho|seventy-five/;
+
+/** Ships' names, printed in capitals in Gutenberg's Treasure Island where the book has italics. */
+const TREASURE_ISLAND_SHIPS: Record<string, string> = {
+  HISPANIOLA: "Hispaniola",
+  WALRUS: "Walrus",
+  CASSANDRA: "Cassandra",
+  "ROYAL FORTUNE": "Royal Fortune",
+};
+
+/** Undoes the plain-text conventions of Gutenberg #120 so it reads like the printed book. */
+function cleanTreasureIsland(text: string): string {
+  return (
+    text
+      // The heading of the next part sits at the end of the chapter before it.
+      .replace(/^PART [A-Z]+--.*$/gm, "")
+      .replace(/--/g, "—")
+      .replace(
+        new RegExp(`\\b(${Object.keys(TREASURE_ISLAND_SHIPS).join("|")})\\b`, "g"),
+        (name) => `_${TREASURE_ISLAND_SHIPS[name]}_`,
+      )
+      // Other capitals are spoken emphasis ("if HE’S not" → "if _he’s_ not").
+      .replace(
+        /([.!?“]\s*)?\b(I’LL|[A-Z]{2,}(?:’[A-Z]+)?)\b/g,
+        (_, start: string | undefined, word: string) => {
+          const lower = word.toLowerCase();
+          const capital = start !== undefined || word.startsWith("I’");
+          return `${start ?? ""}_${capital ? lower[0].toUpperCase() + lower.slice(1) : lower}_`;
+        },
+      )
+      // Letters and the map's notes are indented prose: unindent them, or every wrapped line would
+      // be kept as a line of verse. Signatures get a line of their own.
+      .split(/\n\s*\n/)
+      .map((block) =>
+        TREASURE_ISLAND_SONG.test(block)
+          ? block
+          : block.replace(/^ +/gm, "").replace(/\n(?=(?:J\. ?[FT]\.|John Trelawney)$)/gm, "\n\n"),
+      )
+      .join("\n\n")
+  );
+}
+
 const EXTRACTORS: Record<ScriptBookId, (body: string) => RawChapter[]> = {
   alice(body) {
     // Contents lines are indented (" CHAPTER I."); real headings start at column 0.
@@ -92,6 +135,24 @@ const EXTRACTORS: Record<ScriptBookId, (body: string) => RawChapter[]> = {
       ),
       body: text.replace(/^[ \t]*[IVX]+\.[ \t]*$/gm, "* * *"),
     }));
+  },
+
+  "treasure-island"(body) {
+    // Headings are a bare numeral with the title on the next line. The numerals aren't used: the
+    // source misprints XVII as XXVII. The dedication and opening poem are skipped.
+    return splitByHeadings(body, /^[IVXL]+$/m).map(({ text }) => {
+      const { block, rest } = firstBlock(text);
+      return { title: block.replace(/--/g, "—"), body: cleanTreasureIsland(rest) };
+    });
+  },
+
+  "wizard-of-oz"(body) {
+    // Contents lines are indented and carry the title; real headings are "Chapter I" alone.
+    // The author's introduction (before chapter 1) is skipped.
+    return splitByHeadings(body, /^Chapter [IVXL]+$/m).map(({ text }) => {
+      const { block, rest } = firstBlock(text);
+      return { title: block, body: rest };
+    });
   },
 
   "moby-dick"(body) {

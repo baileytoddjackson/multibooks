@@ -17,6 +17,8 @@ export const CHOICE_POINT_CAPS: Record<string, number> = {
   odyssey: 1,
   "moby-dick": 1,
   sherlock: 1,
+  "treasure-island": 1,
+  "wizard-of-oz": 1,
 };
 
 /** How far after the choice its scene may end in the original (checked, never shown). */
@@ -49,6 +51,11 @@ export const EXCLUDED_CHAPTERS: Record<string, Record<number, string>> = {
     5: "The Ku Klux Klan as the villains, and murders",
     6: "An opium den",
   },
+  "treasure-island": {
+    14: "Silver kills a loyal sailor",
+    26: "Jim is wounded and shoots Israel Hands",
+  },
+  "wizard-of-oz": {},
 };
 
 export function isEligibleChapter(

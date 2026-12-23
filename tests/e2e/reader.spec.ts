@@ -102,3 +102,53 @@ test("Sherlock Holmes can be played as an adventure", async ({ page }) => {
     page.getByText("✦ An adventure from The Adventures of Sherlock Holmes"),
   ).toBeVisible();
 });
+
+const NEW_BOOKS = [
+  {
+    id: "treasure-island",
+    title: "Treasure Island",
+    chapter: "The Old Sea-dog at the Admiral Benbow",
+    opening: /asked me to write down the whole particulars about Treasure Island/,
+    lastChapter: /And Last/,
+    character: /Jim Hawkins/,
+    prompt: "roared for silence",
+  },
+  {
+    id: "wizard-of-oz",
+    title: "The Wonderful Wizard of Oz",
+    chapter: "The Cyclone",
+    opening: /Dorothy lived in the midst of the great Kansas prairies/,
+    lastChapter: /Home Again/,
+    character: /Dorothy/,
+    prompt: "inside the cyclone",
+  },
+];
+
+for (const book of NEW_BOOKS) {
+  test(`${book.title} reads as written`, async ({ page }) => {
+    await page.goto("/books");
+    await page.getByTestId(`book-row-${book.id}`).click();
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText(book.title);
+    await page.getByTestId("mode-canon").click();
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText(book.chapter);
+    await expect(page.getByText(book.opening)).toBeVisible();
+    await page.getByRole("button", { name: /Contents/ }).click();
+    await expect(page.getByRole("link", { name: book.lastChapter })).toBeVisible();
+  });
+
+  test(`${book.title} can be played as an adventure`, async ({ page }) => {
+    await page.goto(`/read/${book.id}/1?mode=adventure`);
+    for (let i = 0; i < 6; i++) {
+      if (await page.getByText("how do you want to play?", { exact: false }).isVisible()) break;
+      await page.getByRole("button", { name: /Next page/ }).click();
+    }
+    await page.getByRole("radio", { name: /Be a character/ }).click();
+    await page.getByRole("radio", { name: book.character }).click();
+    await page.getByRole("button", { name: "Let's go" }).click();
+    const prompt = page.getByTestId("choice-prompt");
+    await expect(prompt).toContainText(book.prompt);
+    await prompt.getByRole("listitem").first().getByRole("button").click();
+    await expect(page).toHaveURL(/\/story\//);
+    await expect(page.getByText(`✦ An adventure from ${book.title}`)).toBeVisible();
+  });
+}

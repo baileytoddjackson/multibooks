@@ -73,6 +73,28 @@ const MOTIFS: Record<Motif, React.ReactNode> = {
       <path d="M40 174 h 40 M96 174 h 24 M228 174 h 34" opacity="0.5" strokeDasharray="2 10" />
     </>
   ),
+  map: (
+    <>
+      <path d="M78 62 L126 46 L174 62 L222 46 L222 140 L174 156 L126 140 L78 156 Z" />
+      <path d="M126 46 L126 140 M174 62 L174 156" opacity="0.5" strokeWidth="2" />
+      <path d="M94 132 q 14 -34 38 -22 t 36 -18" opacity="0.8" strokeDasharray="2 10" />
+      <path d="M186 78 L206 98 M206 78 L186 98" />
+      <path d="M40 178 q 20 -10 40 0 t 40 0 t 40 0 t 40 0 t 40 0 t 40 0" opacity="0.5" />
+    </>
+  ),
+  road: (
+    <>
+      <path d="M116 100 L116 70 L126 52 L136 70 L136 100 M136 100 L136 50 L150 26 L164 50 L164 100 M164 100 L164 70 L174 52 L184 70 L184 100" />
+      <path d="M92 100 h116" />
+      <path d="M144 100 C 144 124, 196 126, 170 146 C 150 160, 104 164, 84 184 M156 100 C 158 118, 232 128, 212 150 C 198 166, 176 168, 166 184" />
+      <path
+        d="M150 112 C 158 126, 214 130, 190 150 C 172 164, 136 168, 124 184"
+        opacity="0.6"
+        strokeWidth="3"
+        strokeDasharray="2 10"
+      />
+    </>
+  ),
   quill: (
     <>
       <path d="M118 150 C 140 110, 170 70, 210 46 C 200 90, 168 124, 126 146" />

@@ -1,0 +1,493 @@
+{
+  "bookId": "wizard-of-oz",
+  "chapters": [
+    {
+      "summary": "Dorothy lived on the gray Kansas prairie with Uncle Henry, Aunt Em, and her little black dog, Toto. One day a cyclone came. Uncle Henry ran to the animals and Aunt Em climbed into the cellar, but Dorothy stopped to catch Toto. The house whirled around and rose into the air with the two of them inside. It was carried for miles. Toto fell through the open trap door, but Dorothy pulled him back. After many hours she fell asleep.",
+      "keyEvents": [
+        "A cyclone comes across the Kansas prairie",
+        "Dorothy stops to catch Toto and misses the cellar",
+        "The cyclone lifts the house into the air",
+        "Dorothy falls asleep as the house is carried away"
+      ],
+      "charactersPresent": ["Dorothy", "Toto", "Aunt Em", "Uncle Henry"],
+      "setting": "A farmhouse on the Kansas prairie",
+      "kind": "narrative",
+      "contentNotes": ["A dangerous storm", "Dorothy is an orphan"],
+      "index": 1,
+      "generatedBy": "claude-opus-5-6"
+    },
+    {
+      "summary": "The house landed gently in a beautiful land. The Witch of the North and three Munchkins thanked Dorothy, because the house had fallen on the Wicked Witch of the East and freed the Munchkins. Dorothy was given the dead Witch's silver shoes, which had some unknown charm. She wanted to go home, but a desert surrounded the land. The Witch of the North told her to follow the yellow brick road to the City of Emeralds and ask the Wizard Oz for help, and gave her a protecting kiss.",
+      "keyEvents": [
+        "The house lands on the Wicked Witch of the East",
+        "Dorothy is given the silver shoes",
+        "The Witch of the North gives her a protecting kiss",
+        "Dorothy is told to ask the Great Oz for help"
+      ],
+      "charactersPresent": ["Dorothy", "Toto", "the Witch of the North", "the Munchkins"],
+      "setting": "The Land of the Munchkins",
+      "kind": "narrative",
+      "contentNotes": ["A witch is crushed by a house", "Mention of slavery"],
+      "index": 2,
+      "generatedBy": "claude-opus-5-6"
+    },
+    {
+      "summary": "Dorothy packed some bread, put on the silver shoes, and set off with Toto along the yellow brick road. She spent the night with a rich Munchkin named Boq, who was celebrating the Munchkins' freedom. The next day she met a Scarecrow who could wink and talk, and lifted him down from his pole. He had no brains and hated to be thought a fool, so he decided to go with her and ask Oz for some. He was afraid of only one thing, a lighted match.",
+      "keyEvents": [
+        "Dorothy sets off along the yellow brick road",
+        "She stays the night with Boq the Munchkin",
+        "She frees the talking Scarecrow from his pole",
+        "The Scarecrow joins her to ask Oz for brains"
+      ],
+      "charactersPresent": ["Dorothy", "Toto", "the Scarecrow", "Boq"],
+      "setting": "The yellow brick road in Munchkin country",
+      "kind": "narrative",
+      "contentNotes": [],
+      "index": 3,
+      "generatedBy": "claude-opus-5-6"
+    },
+    {
+      "summary": "The road grew rough and the country became lonelier. Dorothy told the Scarecrow about Kansas and said there was no place like home. The Scarecrow told her how a farmer had made him, and how the crows had stopped being afraid of him. An old crow said that brains were the only things worth having. Toward evening they came to a dark forest. The Scarecrow, who could see in the dark, led Dorothy to an empty cottage, where she slept.",
+      "keyEvents": [
+        "Dorothy tells the Scarecrow about Kansas",
+        "The Scarecrow tells how he was made",
+        "They enter a dark forest",
+        "They find an empty cottage for the night"
+      ],
+      "charactersPresent": ["Dorothy", "Toto", "the Scarecrow"],
+      "setting": "The road and a great forest",
+      "kind": "narrative",
+      "contentNotes": [],
+      "index": 4,
+      "generatedBy": "claude-opus-5-6"
+    },
+    {
+      "summary": "In the morning they heard a groan and found a man made of tin, rusted in place with his axe raised. Dorothy oiled his joints and freed him. The Tin Woodman told them that he had once been a real man in love with a Munchkin girl. The Wicked Witch of the East had enchanted his axe so that it cut him to pieces bit by bit, and a tinsmith replaced each part with tin. Now he had no heart, so he joined them to ask Oz for one.",
+      "keyEvents": [
+        "They find the Tin Woodman rusted in the forest",
+        "Dorothy oils his joints",
+        "He tells how he came to be made of tin",
+        "He joins them to ask Oz for a heart"
+      ],
+      "charactersPresent": ["Dorothy", "Toto", "the Scarecrow", "the Tin Woodman"],
+      "setting": "The forest",
+      "kind": "narrative",
+      "contentNotes": [
+        "The Tin Woodman tells how an enchanted axe cut off his limbs and head, without gore"
+      ],
+      "index": 5,
+      "generatedBy": "claude-opus-5-6"
+    },
+    {
+      "summary": "A great Lion sprang onto the road. He knocked over the Scarecrow and the Tin Woodman and went for Toto, but Dorothy slapped his nose and called him a coward. The Lion wept and admitted that it was true. He joined them to ask Oz for courage. Later the Tin Woodman stepped on a beetle by accident and cried so much that his jaws rusted shut. The Scarecrow oiled them, and the Woodman promised to watch where he stepped.",
+      "keyEvents": [
+        "A Lion leaps out and frightens the travelers",
+        "Dorothy slaps his nose to protect Toto",
+        "The Lion admits he is a coward and joins them",
+        "The Tin Woodman cries over a beetle and rusts his jaws"
+      ],
+      "charactersPresent": [
+        "Dorothy",
+        "Toto",
+        "the Scarecrow",
+        "the Tin Woodman",
+        "the Cowardly Lion"
+      ],
+      "setting": "The forest",
+      "kind": "narrative",
+      "contentNotes": [],
+      "index": 6,
+      "generatedBy": "claude-opus-5-6"
+    },
+    {
+      "summary": "The travelers came to a wide ditch, and the Lion jumped across with each of them on his back. At a second, wider gulf, the Scarecrow had the idea of cutting down a tree for a bridge. Two fierce Kalidahs, with bodies like bears and heads like tigers, chased them. The Tin Woodman chopped through the tree while the beasts were crossing it, and they fell into the gulf. Then the friends reached a broad river and began to build a raft.",
+      "keyEvents": [
+        "The Lion carries everyone over a wide ditch",
+        "The Scarecrow thinks of a tree for a bridge",
+        "They escape the fierce Kalidahs",
+        "They begin a raft to cross a river"
+      ],
+      "charactersPresent": [
+        "Dorothy",
+        "Toto",
+        "the Scarecrow",
+        "the Tin Woodman",
+        "the Cowardly Lion"
+      ],
+      "setting": "The forest and a river bank",
+      "kind": "narrative",
+      "contentNotes": ["Two beasts fall to their deaths"],
+      "index": 7,
+      "generatedBy": "claude-opus-5-6"
+    },
+    {
+      "summary": "The river's current swept the raft away and left the Scarecrow stuck on his pole in the middle of the water. The Lion swam and pulled the raft to shore, and a kind Stork flew the Scarecrow back. Then they came to a field of scarlet poppies whose scent put living things to sleep. Dorothy, Toto and the Lion fell asleep. The Scarecrow and the Tin Woodman carried Dorothy and Toto out, but the Lion was too heavy to move.",
+      "keyEvents": [
+        "The river sweeps the raft away",
+        "A Stork rescues the Scarecrow",
+        "Dorothy, Toto and the Lion fall asleep among the poppies",
+        "The Scarecrow and the Tin Woodman carry Dorothy to safety"
+      ],
+      "charactersPresent": [
+        "Dorothy",
+        "Toto",
+        "the Scarecrow",
+        "the Tin Woodman",
+        "the Cowardly Lion",
+        "the Stork"
+      ],
+      "setting": "A river and the deadly poppy field",
+      "kind": "narrative",
+      "contentNotes": ["Flowers that can put people to sleep forever"],
+      "index": 8,
+      "generatedBy": "claude-opus-5-6"
+    },
+    {
+      "summary": "The Tin Woodman saved a little gray field mouse from a wildcat by cutting off its head with his axe. The mouse was the Queen of the Field Mice, and thousands of her people promised to help him. The Scarecrow thought of a way to save the Lion. The Tin Woodman built a truck from tree limbs, and the mice, tied to it with strings, helped pull the sleeping Lion out of the poppies. The Queen told Dorothy to call the mice if she ever needed them again.",
+      "keyEvents": [
+        "The Tin Woodman saves the Queen of the Field Mice",
+        "The mice agree to help rescue the Lion",
+        "They pull the Lion out of the poppy field",
+        "The Queen promises to come if Dorothy calls"
+      ],
+      "charactersPresent": [
+        "the Tin Woodman",
+        "the Scarecrow",
+        "Dorothy",
+        "Toto",
+        "the Cowardly Lion",
+        "the Queen of the Field Mice"
+      ],
+      "setting": "The edge of the poppy field",
+      "kind": "narrative",
+      "contentNotes": ["A wildcat is killed"],
+      "index": 9,
+      "generatedBy": "claude-opus-5-6"
+    },
+    {
+      "summary": "The Lion woke up, and the friends went on through a country where everything was green. They stayed the night at a farmhouse. The man there said that nobody had seen the real Oz, who could take any form he wished. The next day they reached the shining green wall of the Emerald City. The Guardian of the Gates warned them that Oz might be angry with foolish visitors. He locked green spectacles on all of them, even Toto, and led them into the city.",
+      "keyEvents": [
+        "The Lion wakes and the friends travel on",
+        "A farmer tells them that no one has seen the real Oz",
+        "They reach the gate of the Emerald City",
+        "The Guardian locks green spectacles on everyone"
+      ],
+      "charactersPresent": [
+        "Dorothy",
+        "Toto",
+        "the Scarecrow",
+        "the Tin Woodman",
+        "the Cowardly Lion",
+        "the Guardian of the Gates"
+      ],
+      "setting": "A green country and the gate of the Emerald City",
+      "kind": "narrative",
+      "contentNotes": [],
+      "index": 10,
+      "generatedBy": "claude-opus-5-6"
+    },
+    {
+      "summary": "The Emerald City dazzled the travelers. Oz agreed to see them one at a time, on different days. To Dorothy he was a giant Head, to the Scarecrow a lovely Lady, to the Tin Woodman a terrible Beast, and to the Lion a Ball of Fire. He told each of them the same thing: he would grant their wish only when the Wicked Witch of the West was dead. They did not want to hurt anyone, but they decided to go to the land of the Winkies.",
+      "keyEvents": [
+        "The friends enter the dazzling Emerald City",
+        "Oz appears to each of them in a different shape",
+        "He says they must first defeat the Wicked Witch of the West",
+        "They decide to go and look for her"
+      ],
+      "charactersPresent": [
+        "Dorothy",
+        "Toto",
+        "the Scarecrow",
+        "the Tin Woodman",
+        "the Cowardly Lion",
+        "Oz"
+      ],
+      "setting": "The Emerald City and the Throne Room",
+      "kind": "narrative",
+      "contentNotes": ["A child is told to kill someone", "A frightening beast"],
+      "index": 11,
+      "generatedBy": "claude-opus-5-6"
+    },
+    {
+      "summary": "The Wicked Witch of the West sent wolves, crows, bees and her Winkie slaves against the travelers, but all were beaten. She used the Golden Cap to call the Winged Monkeys, who wrecked the Tin Woodman, pulled out the Scarecrow's straw, and carried off Dorothy, Toto and the Lion. The Witch made Dorothy work in her kitchen and tricked her out of one silver shoe. Angry, Dorothy threw a bucket of water over her, and the Witch melted away.",
+      "keyEvents": [
+        "The Witch sends wolves, crows and bees, but the friends defeat them",
+        "The Winged Monkeys carry Dorothy and the Lion to the castle",
+        "The Witch steals one of the silver shoes",
+        "Dorothy throws water on the Witch, who melts away"
+      ],
+      "charactersPresent": [
+        "Dorothy",
+        "Toto",
+        "the Scarecrow",
+        "the Tin Woodman",
+        "the Cowardly Lion",
+        "the Wicked Witch of the West",
+        "the Winged Monkeys",
+        "the Winkies"
+      ],
+      "setting": "The land of the Winkies and the Witch's castle",
+      "kind": "narrative",
+      "contentNotes": [
+        "Wolves, crows and bees are killed",
+        "Dorothy is forced to work",
+        "Slavery",
+        "The Witch dies"
+      ],
+      "index": 12,
+      "generatedBy": "claude-opus-5-6"
+    },
+    {
+      "summary": "Dorothy freed the Lion and told the Winkies that they were no longer slaves. The Winkies helped find the Tin Woodman, and their tinsmiths repaired him over several days. He chopped down the tall tree that held the Scarecrow's clothes, and the Scarecrow was stuffed with fresh straw. The friends were together again. The Winkies gave them gifts and asked the Tin Woodman to stay and rule them. Dorothy took the Golden Cap because it was pretty, not knowing its power.",
+      "keyEvents": [
+        "Dorothy frees the Lion and the Winkies",
+        "The tinsmiths mend the Tin Woodman",
+        "The Scarecrow is stuffed again",
+        "Dorothy takes the Golden Cap and they set out for the Emerald City"
+      ],
+      "charactersPresent": [
+        "Dorothy",
+        "Toto",
+        "the Cowardly Lion",
+        "the Tin Woodman",
+        "the Scarecrow",
+        "the Winkies"
+      ],
+      "setting": "The Yellow Castle of the West",
+      "kind": "narrative",
+      "contentNotes": ["Mention of slavery"],
+      "index": 13,
+      "generatedBy": "claude-opus-5-6"
+    },
+    {
+      "summary": "The friends got lost in the fields on the way back. Dorothy blew her whistle, and the Queen of the Mice told her about the Golden Cap's charm. Dorothy used it to call the Winged Monkeys, who carried them to the Emerald City. On the way the Monkey King explained that his people had once played a trick on Quelala, who was to marry the sorceress Gayelette. As a punishment, they had to obey the owner of the Cap three times.",
+      "keyEvents": [
+        "The friends lose their way in the fields",
+        "The Queen of the Mice explains the Golden Cap",
+        "Dorothy calls the Winged Monkeys",
+        "The Monkeys carry them to the Emerald City"
+      ],
+      "charactersPresent": [
+        "Dorothy",
+        "Toto",
+        "the Scarecrow",
+        "the Tin Woodman",
+        "the Cowardly Lion",
+        "the Queen of the Mice",
+        "the King of the Winged Monkeys"
+      ],
+      "setting": "The fields of the West and the sky",
+      "kind": "narrative",
+      "contentNotes": ["Mention of slavery"],
+      "index": 14,
+      "generatedBy": "claude-opus-5-6"
+    },
+    {
+      "summary": "Oz kept the friends waiting for days, until they threatened to call the Winged Monkeys. In the Throne Room they heard only a Voice. The Lion roared, and Toto knocked over a screen. Behind it was a little old man with a bald head. He admitted that he was a humbug, not a wizard. He was a balloonist from Omaha who had drifted to this land and had fooled everyone since. He still promised to give the friends what they wanted, if they kept his secret.",
+      "keyEvents": [
+        "Oz keeps the friends waiting",
+        "Toto tips over a screen and uncovers a little old man",
+        "Oz admits that he is a humbug from Omaha",
+        "He promises to help them if they keep his secret"
+      ],
+      "charactersPresent": [
+        "Dorothy",
+        "Toto",
+        "the Scarecrow",
+        "the Tin Woodman",
+        "the Cowardly Lion",
+        "Oz"
+      ],
+      "setting": "The Throne Room in the Emerald City",
+      "kind": "narrative",
+      "contentNotes": [],
+      "index": 15,
+      "generatedBy": "claude-opus-5-6"
+    },
+    {
+      "summary": "The next morning Oz gave the friends what they had asked for. He filled the Scarecrow's head with bran, pins and needles for brains. He cut a hole in the Tin Woodman's chest and put in a silk heart stuffed with sawdust. He had the Lion drink from a green dish, and said that it was courage. All three were delighted. Left alone, Oz smiled and asked himself how he could help being a humbug when people made him do things that everybody knew couldn't be done.",
+      "keyEvents": [
+        "Oz gives the Scarecrow new brains",
+        "He gives the Tin Woodman a silk heart",
+        "He gives the Lion a drink of courage",
+        "Oz wonders how to get Dorothy home"
+      ],
+      "charactersPresent": ["Oz", "the Scarecrow", "the Tin Woodman", "the Cowardly Lion"],
+      "setting": "The Throne Room in the Emerald City",
+      "kind": "narrative",
+      "contentNotes": [],
+      "index": 16,
+      "generatedBy": "claude-opus-5-6"
+    },
+    {
+      "summary": "Oz decided to leave with Dorothy in a balloon. They sewed one from green silk, and he told the people that he was going to visit a brother Wizard in the clouds. He named the Scarecrow as ruler in his place. When the balloon was ready, Toto ran into the crowd after a kitten, and Dorothy went to catch him. The ropes broke and the balloon rose without her. Oz could not come back, and the people were sad to lose him.",
+      "keyEvents": [
+        "Oz and Dorothy sew a balloon of green silk",
+        "Oz leaves the Scarecrow to rule the city",
+        "Dorothy runs after Toto as the balloon is ready",
+        "The balloon rises without her"
+      ],
+      "charactersPresent": ["Dorothy", "Toto", "Oz", "the Scarecrow", "the Tin Woodman"],
+      "setting": "The Emerald City",
+      "kind": "narrative",
+      "contentNotes": ["Dorothy is left behind"],
+      "index": 17,
+      "generatedBy": "claude-opus-5-6"
+    },
+    {
+      "summary": "Dorothy cried at first, but she was glad she had not gone up in a balloon. The Scarecrow was now ruler of the Emerald City. Dorothy called the Winged Monkeys and asked to be carried to Kansas, but they could not leave the country, so a wish was wasted. The soldier with the green whiskers said that Glinda, the Witch of the South, might help. The road was dangerous, so the Lion, the Tin Woodman and the Scarecrow all decided to go with Dorothy.",
+      "keyEvents": [
+        "The Scarecrow becomes ruler of the Emerald City",
+        "The Winged Monkeys cannot carry Dorothy to Kansas",
+        "The soldier tells them about Glinda",
+        "All the friends decide to go south with Dorothy"
+      ],
+      "charactersPresent": [
+        "Dorothy",
+        "Toto",
+        "the Scarecrow",
+        "the Tin Woodman",
+        "the Cowardly Lion",
+        "the soldier with the green whiskers"
+      ],
+      "setting": "The Emerald City",
+      "kind": "narrative",
+      "contentNotes": [],
+      "index": 18,
+      "generatedBy": "claude-opus-5-6"
+    },
+    {
+      "summary": "The friends said goodbye to the Emerald City and traveled south. They came to a thick forest where the trees at the edge bent down their branches, seized travelers, and threw them back. The Scarecrow was tossed twice. The Tin Woodman chopped at a branch until the tree shook, and everyone hurried through. Beyond the forest they found a high wall that seemed to be made of white china. The Tin Woodman said he would make a ladder.",
+      "keyEvents": [
+        "The friends set out for the South",
+        "Fighting trees throw the Scarecrow back",
+        "The Tin Woodman chops a way through",
+        "They come to a high wall of white china"
+      ],
+      "charactersPresent": [
+        "Dorothy",
+        "Toto",
+        "the Scarecrow",
+        "the Tin Woodman",
+        "the Cowardly Lion"
+      ],
+      "setting": "A forest on the way south",
+      "kind": "narrative",
+      "contentNotes": [],
+      "index": 19,
+      "generatedBy": "claude-opus-5-6"
+    },
+    {
+      "summary": "The friends climbed over the wall and found a country where everything, even the people, was made of china. The people came up only to Dorothy's knee and broke easily. A startled cow kicked over a stool and broke her leg, and the milkmaid was cross. A china Princess ran from them, afraid of being cracked. Dorothy wanted to take her home, but the Princess explained that she would become stiff if she left. They walked on carefully, though the Lion broke a church with his tail.",
+      "keyEvents": [
+        "The friends climb into a country made of china",
+        "They frighten a milkmaid and her cow",
+        "Dorothy talks with a china Princess",
+        "They leave carefully, but the Lion breaks a little church"
+      ],
+      "charactersPresent": [
+        "Dorothy",
+        "Toto",
+        "the Scarecrow",
+        "the Tin Woodman",
+        "the Cowardly Lion",
+        "the Princess",
+        "Mr. Joker"
+      ],
+      "setting": "The Dainty China Country",
+      "kind": "narrative",
+      "contentNotes": [],
+      "index": 20,
+      "generatedBy": "claude-opus-5-6"
+    },
+    {
+      "summary": "After crossing some marshy land, the friends came to an old forest that the Lion loved. Hundreds of animals were holding a meeting there. A tiger told the Lion that a huge monster like a spider was eating the animals. The Lion asked if they would make him King of the Forest if he put an end to it, and they agreed. He found the monster asleep and knocked its head off with his paw. The animals bowed to him, and he promised to return.",
+      "keyEvents": [
+        "The friends reach a forest full of animals",
+        "The animals ask the Lion for help against a giant spider",
+        "The Lion defeats the monster",
+        "The animals make him their king"
+      ],
+      "charactersPresent": [
+        "the Cowardly Lion",
+        "Dorothy",
+        "Toto",
+        "the Scarecrow",
+        "the Tin Woodman",
+        "the tiger"
+      ],
+      "setting": "An old forest in the South",
+      "kind": "narrative",
+      "contentNotes": ["A giant spider-like monster is killed"],
+      "index": 21,
+      "generatedBy": "claude-opus-5-6"
+    },
+    {
+      "summary": "The travelers came to a steep hill guarded by the Hammer-Heads, armless people whose heads shot out on long necks and knocked down anyone who climbed. The Scarecrow and the Lion were both sent rolling. Dorothy used the Golden Cap for the third and last time, and the Winged Monkeys carried them over the hill to the red country of the Quadlings. A farmer's wife fed them and told them the way to Glinda's castle, where a soldier girl let them in.",
+      "keyEvents": [
+        "The Hammer-Heads knock the travelers down",
+        "Dorothy uses the last wish of the Golden Cap",
+        "The Winged Monkeys carry them over the hill",
+        "They reach Glinda's castle"
+      ],
+      "charactersPresent": [
+        "Dorothy",
+        "Toto",
+        "the Scarecrow",
+        "the Tin Woodman",
+        "the Cowardly Lion",
+        "the Hammer-Heads",
+        "the King of the Winged Monkeys"
+      ],
+      "setting": "The hill of the Hammer-Heads and the country of the Quadlings",
+      "kind": "narrative",
+      "contentNotes": [],
+      "index": 22,
+      "generatedBy": "claude-opus-5-6"
+    },
+    {
+      "summary": "Glinda, the Good Witch, asked for the Golden Cap. She used its three wishes to send the Scarecrow to rule the Emerald City, the Tin Woodman to rule the Winkies, and the Lion to his forest, and then gave the Cap to the Winged Monkeys to set them free. She told Dorothy that the Silver Shoes could have carried her home from the first day. Dorothy kissed her friends goodbye, knocked her heels together three times, and flew home to Kansas.",
+      "keyEvents": [
+        "Glinda uses the Golden Cap to send the friends to their new homes",
+        "She sets the Winged Monkeys free",
+        "She tells Dorothy the secret of the Silver Shoes",
+        "Dorothy says goodbye and flies home to Kansas"
+      ],
+      "charactersPresent": [
+        "Dorothy",
+        "Toto",
+        "Glinda",
+        "the Scarecrow",
+        "the Tin Woodman",
+        "the Cowardly Lion"
+      ],
+      "setting": "Glinda's castle and Kansas",
+      "kind": "narrative",
+      "contentNotes": ["A sad goodbye"],
+      "index": 23,
+      "generatedBy": "claude-opus-5-6"
+    },
+    {
+      "summary": "Aunt Em came out to water the cabbages and saw Dorothy running toward her. She hugged and kissed her and asked where she had come from. Dorothy said that she and Toto had been in the Land of Oz, and that she was very glad to be home again.",
+      "keyEvents": [
+        "Aunt Em sees Dorothy running home",
+        "Dorothy says she has been in the Land of Oz"
+      ],
+      "charactersPresent": ["Dorothy", "Aunt Em", "Toto"],
+      "setting": "The Kansas farm",
+      "kind": "narrative",
+      "contentNotes": [],
+      "index": 24,
+      "generatedBy": "claude-opus-5-6"
+    }
+  ],
+  "synopsis": "A cyclone carries Dorothy and her dog, Toto, from Kansas to the Land of Oz. Her house lands on the Wicked Witch of the East, and Dorothy is given the Witch's silver shoes. To get home, she follows the yellow brick road to ask the Wizard for help. A Scarecrow who wants brains, a Tin Woodman who wants a heart and a Cowardly Lion who wants courage go with her. The Wizard says they must first destroy the Wicked Witch of the West. The Witch captures Dorothy, who throws water on her, and she melts. The Wizard turns out to be an ordinary man, but he gives the friends gifts that please them, then floats away in a balloon without Dorothy. The friends travel south to Glinda, the Good Witch, who explains that the silver shoes can carry Dorothy home. She returns to Aunt Em.",
+  "majorArcs": [
+    "Dorothy's search for a way home",
+    "New friends on the yellow brick road",
+    "Brains, a heart and courage",
+    "The Wicked Witch of the West",
+    "The truth about the Wizard",
+    "The journey south to Glinda"
+  ]
+}
