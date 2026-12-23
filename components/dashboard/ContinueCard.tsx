@@ -20,7 +20,8 @@ const MODE_BADGE: Record<LibraryMode, string> = {
 
 /**
  * "Continue reading": the reader's single most recent book, adventure or story, with a button
- * to jump straight back in. Hidden until there's something to continue.
+ * to jump straight back in. Everything else is in My library (linked from the header). Hidden
+ * until there's something to continue.
  */
 export function ContinueCard() {
   useStoreVersion(); // re-render on changes
@@ -78,12 +79,6 @@ export function ContinueCard() {
               className="inline-flex min-h-12 items-center rounded-full bg-teal px-6 font-semibold text-white hover:bg-teal-strong"
             >
               Jump back in →
-            </Link>
-            <Link
-              href="/library"
-              className="min-h-11 content-center font-semibold text-teal-strong underline-offset-4 hover:underline"
-            >
-              See all in My library
             </Link>
           </div>
         </div>

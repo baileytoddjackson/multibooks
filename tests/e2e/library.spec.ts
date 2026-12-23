@@ -127,7 +127,7 @@ test("an empty library points the reader to books and Create Your Own", async ({
   await expect(page.getByRole("link", { name: "Create a story" })).toBeVisible();
 });
 
-test("the home page offers the most recent item and links to the full library", async ({
+test("the home page offers the most recent item to jump back into", async ({
   page,
   context,
   baseURL,
@@ -139,7 +139,8 @@ test("the home page offers the most recent item and links to the full library", 
   await expect(card).toContainText("The Café Under the Hill");
   await expect(card).toContainText("2 pages so far · Updated Today");
   await expect(card).not.toContainText("Ahab's Second Chance");
-  await card.getByRole("link", { name: "See all in My library" }).click();
-  await expect(page).toHaveURL(/\/library$/);
-  await expect(page.getByText("5 items")).toBeVisible();
+  // Just the one item and a way back in; everything else is in My library.
+  await expect(card.getByRole("link")).toHaveCount(1);
+  await card.getByRole("link", { name: /Jump back in/ }).click();
+  await expect(page).toHaveURL(/\/story\/11111111-aaaa-4aaa-8aaa-000000000001$/);
 });

@@ -44,12 +44,27 @@ export function AccountMenu() {
         aria-expanded={open}
         aria-controls={panelId}
         onClick={() => setOpen((o) => !o)}
-        className="inline-flex min-h-11 items-center gap-2 rounded-full px-4 font-semibold ring-2 ring-line hover:bg-paper-deep"
+        // Same accessible name at every size: the visible word is hidden on phones.
+        aria-label="Account"
+        className="inline-flex min-h-11 min-w-11 items-center justify-center gap-2 rounded-full font-semibold ring-2 ring-line hover:bg-paper-deep sm:px-4"
       >
-        Account
+        {/* Phones: a menu icon. */}
+        <svg viewBox="0 0 20 20" className="h-5 w-5 sm:hidden" aria-hidden="true">
+          <path
+            d="M3 5.5h14M3 10h14M3 14.5h14"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2"
+            strokeLinecap="round"
+          />
+        </svg>
+        {/* Wider screens: "Account" and an arrow. */}
+        <span className="hidden sm:inline" aria-hidden="true">
+          Account
+        </span>
         <svg
           viewBox="0 0 12 12"
-          className={`h-3 w-3 transition-transform motion-reduce:transition-none ${open ? "rotate-180" : ""}`}
+          className={`hidden h-3 w-3 transition-transform motion-reduce:transition-none sm:block ${open ? "rotate-180" : ""}`}
           aria-hidden="true"
         >
           <path
