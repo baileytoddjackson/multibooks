@@ -62,7 +62,14 @@ test("start a new story: four books, a link to all books, and Create your own", 
   await start.getByRole("link", { name: "View all books" }).click();
   await expect(page).toHaveURL(/\/books$/);
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("All books");
-  for (const id of ["alice", "odyssey", "moby-dick", "sherlock"]) {
+  for (const id of [
+    "alice",
+    "odyssey",
+    "moby-dick",
+    "sherlock",
+    "treasure-island",
+    "wizard-of-oz",
+  ]) {
     await expect(page.getByTestId(`book-row-${id}`)).toBeVisible();
   }
   await page.getByTestId("book-row-sherlock").click();

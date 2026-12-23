@@ -1,0 +1,654 @@
+{
+  "bookId": "treasure-island",
+  "chapters": [
+    {
+      "summary": "Jim Hawkins begins his story of Treasure Island. An old seaman with a scarred cheek and a heavy sea-chest came to stay at the Admiral Benbow, the inn Jim's father kept. He called himself captain, drank rum, sang a pirate song, and frightened the guests with his stories. He paid Jim to watch for a seafaring man with one leg. One evening he shouted at Dr. Livesey and drew a knife, but the doctor calmly faced him down.",
+      "keyEvents": [
+        "An old seaman with a sea-chest moves into the Admiral Benbow inn",
+        "He pays Jim to watch for a one-legged seafaring man",
+        "His songs and stories frighten the guests",
+        "Dr. Livesey calmly faces him down when he draws a knife"
+      ],
+      "charactersPresent": ["Jim Hawkins", "the captain", "Dr. Livesey", "Jim's father"],
+      "setting": "The Admiral Benbow inn on the English coast",
+      "kind": "narrative",
+      "contentNotes": [
+        "Heavy drinking",
+        "A man threatens another with a knife",
+        "Talk of hanging and pirates' crimes"
+      ],
+      "index": 1,
+      "generatedBy": "claude-opus-5-6"
+    },
+    {
+      "summary": "One frosty January morning a pale man missing two fingers came to the inn looking for his \"mate Bill.\" The captain knew him as Black Dog. The two talked, quarrelled and fought with cutlasses, and Black Dog ran off wounded. The captain then collapsed. Dr. Livesey said he had suffered a stroke, treated him by letting blood, and learned that his name was Billy Bones. The doctor warned him that rum would kill him.",
+      "keyEvents": [
+        "Black Dog comes looking for his old shipmate",
+        "He and the captain quarrel and Black Dog runs away",
+        "The captain collapses with a stroke",
+        "Dr. Livesey warns him to give up rum"
+      ],
+      "charactersPresent": [
+        "Jim Hawkins",
+        "Black Dog",
+        "the captain",
+        "Dr. Livesey",
+        "Jim's mother"
+      ],
+      "setting": "The Admiral Benbow inn, in winter",
+      "kind": "narrative",
+      "contentNotes": [
+        "A sword fight with some blood",
+        "Bloodletting as medical treatment",
+        "Heavy drinking"
+      ],
+      "index": 2,
+      "generatedBy": "claude-opus-5-6"
+    },
+    {
+      "summary": "The sick captain begged Jim for rum. He said old Flint's crew wanted his sea-chest and might give him the black spot, a pirate summons. That evening Jim's father died. The day after the funeral a blind man came to the inn, seized Jim's arm, and made Jim lead him to the captain. He put the black spot in the captain's hand and left. The captain sprang up, then fell dead of a stroke.",
+      "keyEvents": [
+        "The captain tells Jim that Flint's old crew want his sea-chest",
+        "Jim's father dies",
+        "A blind man gives the captain the black spot",
+        "The captain falls dead"
+      ],
+      "charactersPresent": ["Jim Hawkins", "the captain", "the blind man"],
+      "setting": "The Admiral Benbow inn",
+      "kind": "narrative",
+      "contentNotes": [
+        "Jim's father dies",
+        "A man dies suddenly",
+        "A child is hurt and threatened",
+        "Alcohol dependence"
+      ],
+      "index": 3,
+      "generatedBy": "claude-opus-5-6"
+    },
+    {
+      "summary": "Jim and his mother asked for help in the nearby hamlet, but everyone was too afraid of Flint's name to come. They went back alone and found the key to the sea-chest around the dead captain's neck. Jim's mother counted out only the money she was owed. They heard the blind man's stick tapping outside, then a whistle. Jim grabbed an oilskin packet and they fled. His mother fainted near a little bridge, and they hid under it.",
+      "keyEvents": [
+        "The villagers are too afraid to help Jim and his mother",
+        "They open the dead captain's sea-chest",
+        "They hear the blind man tapping at the door",
+        "Jim takes an oilskin packet and they escape"
+      ],
+      "charactersPresent": ["Jim Hawkins", "Jim's mother"],
+      "setting": "The hamlet and the Admiral Benbow inn at night",
+      "kind": "narrative",
+      "contentNotes": ["A dead body", "Frightening suspense"],
+      "index": 4,
+      "generatedBy": "claude-opus-5-6"
+    },
+    {
+      "summary": "Hidden near the road, Jim watched the blind man, Pew, and a gang of men break into the inn. They found the captain dead and the chest already opened. Pew raged that the boy had what they wanted, and the men began to quarrel. Riders came and the gang ran, leaving Pew behind. He stumbled into the path of a horse and was killed. Mr. Dance, the officer in charge, took Jim to see Dr. Livesey.",
+      "keyEvents": [
+        "Pew's gang breaks into the inn",
+        "They find that the chest has been searched already",
+        "Riders arrive and the gang runs away",
+        "Jim sets off to show the packet to Dr. Livesey"
+      ],
+      "charactersPresent": ["Jim Hawkins", "Pew", "Mr. Dance", "Jim's mother"],
+      "setting": "The road and the wrecked Admiral Benbow inn",
+      "kind": "narrative",
+      "contentNotes": ["A blind man is trampled by a horse and dies"],
+      "index": 5,
+      "generatedBy": "claude-opus-5-6"
+    },
+    {
+      "summary": "Jim and Mr. Dance found Dr. Livesey with Squire Trelawney at the Hall. When Dance had gone, they opened the oilskin packet. It held Billy Bones's account book and Captain Flint's map of an island, with red crosses and notes on where treasure was buried. The delighted squire decided to go to Bristol, buy a ship and find the treasure, with the doctor as ship's doctor and Jim as cabin-boy. Dr. Livesey warned him not to tell anyone.",
+      "keyEvents": [
+        "Jim takes the packet to Dr. Livesey and Squire Trelawney",
+        "They discover Captain Flint's treasure map",
+        "The squire plans a voyage with Jim as cabin-boy",
+        "Dr. Livesey warns the squire to keep the secret"
+      ],
+      "charactersPresent": ["Jim Hawkins", "Dr. Livesey", "Squire Trelawney", "Mr. Dance"],
+      "setting": "Squire Trelawney's Hall",
+      "kind": "narrative",
+      "contentNotes": ["Talk of pirates' killings"],
+      "index": 6,
+      "generatedBy": "claude-opus-5-6"
+    },
+    {
+      "summary": "Weeks later a letter came from Squire Trelawney in Bristol. He had bought a ship, the Hispaniola, and hired a one-legged cook named Long John Silver, who helped him find a crew. The letter showed that he had let the secret of the treasure out. Jim said goodbye to his mother at the inn, where a new boy had come to help her. He and Redruth, the gamekeeper, took the coach to Bristol, where he saw the great ships.",
+      "keyEvents": [
+        "The squire writes that he has bought the Hispaniola",
+        "He has hired Long John Silver as cook",
+        "Jim says goodbye to his mother",
+        "Jim reaches the docks at Bristol"
+      ],
+      "charactersPresent": ["Jim Hawkins", "Tom Redruth", "Squire Trelawney", "Jim's mother"],
+      "setting": "The Hall, the Admiral Benbow inn, and Bristol docks",
+      "kind": "narrative",
+      "contentNotes": ["Dated attitudes about race and other nations in the squire's letter"],
+      "index": 7,
+      "generatedBy": "claude-opus-5-6"
+    },
+    {
+      "summary": "Jim took a note to Long John Silver at his inn, the Spy-glass. Silver had one leg but was so clean and cheerful that Jim stopped suspecting him. Then Jim spotted Black Dog among the customers, and Black Dog ran out. Silver seemed shocked and sent men after him, but they lost him. Silver joked with Jim, explained the ships along the quay, and told the whole story to the squire and doctor, who were pleased with him.",
+      "keyEvents": [
+        "Jim meets Long John Silver at the Spy-glass inn",
+        "Jim spots Black Dog, who escapes",
+        "Silver wins Jim's trust",
+        "The squire and the doctor approve of Silver"
+      ],
+      "charactersPresent": [
+        "Jim Hawkins",
+        "Long John Silver",
+        "Black Dog",
+        "Squire Trelawney",
+        "Dr. Livesey"
+      ],
+      "setting": "The Spy-glass inn and the quays of Bristol",
+      "kind": "narrative",
+      "contentNotes": ["Drinking in a tavern"],
+      "index": 8,
+      "generatedBy": "claude-opus-5-6"
+    },
+    {
+      "summary": "Aboard the Hispaniola, Captain Smollett told the squire he did not like the voyage, the crew, or the mate. The sailors all knew they were going after treasure, and even knew about the map. He asked for the gunpowder and arms to be moved near the cabin and for the squire's own men to berth there too. The squire was angry, but Dr. Livesey agreed to it. Jim decided he disliked the strict captain.",
+      "keyEvents": [
+        "Captain Smollett says he does not trust the crew",
+        "The treasure secret is known to every sailor",
+        "The powder and arms are moved near the cabin",
+        "Jim takes a dislike to the strict captain"
+      ],
+      "charactersPresent": [
+        "Jim Hawkins",
+        "Captain Smollett",
+        "Squire Trelawney",
+        "Dr. Livesey",
+        "Mr. Arrow",
+        "Long John Silver"
+      ],
+      "setting": "Aboard the Hispaniola at Bristol",
+      "kind": "narrative",
+      "contentNotes": [],
+      "index": 9,
+      "generatedBy": "claude-opus-5-6"
+    },
+    {
+      "summary": "The Hispaniola set sail. Mr. Arrow, the mate, was often drunk and disappeared one dark night, probably overboard. Long John Silver moved about the ship cleverly on his crutch and was kind to Jim, showing him his parrot, Captain Flint, who screamed \"Pieces of eight!\" The crew were given treats, and a barrel of apples stood open on deck. Near the end of the voyage Jim climbed inside it for an apple, and overheard Silver speaking nearby.",
+      "keyEvents": [
+        "The Hispaniola sets sail",
+        "The mate, Mr. Arrow, vanishes one night",
+        "Silver befriends Jim and shows him his parrot",
+        "Jim climbs into the apple barrel and hears Silver talking"
+      ],
+      "charactersPresent": [
+        "Jim Hawkins",
+        "Long John Silver",
+        "Mr. Arrow",
+        "Captain Smollett",
+        "Israel Hands"
+      ],
+      "setting": "At sea aboard the Hispaniola",
+      "kind": "narrative",
+      "contentNotes": ["Drunkenness", "A man is lost at sea"],
+      "index": 10,
+      "generatedBy": "claude-opus-5-6"
+    },
+    {
+      "summary": "From inside the apple barrel, Jim heard Silver boast that he had been Flint's quartermaster. Silver talked a young sailor named Dick into joining the pirates. With Israel Hands, he explained his plan: let the captain and squire find the treasure and get it aboard, then kill them. Jim learned that some of the crew were still faithful. Dick was about to get Silver an apple when Hands asked for rum instead. Then the lookout shouted that land was in sight.",
+      "keyEvents": [
+        "Jim learns that Silver was one of Flint's pirates",
+        "Silver persuades a young sailor to join him",
+        "Silver plans a mutiny once the treasure is found",
+        "The lookout sights land"
+      ],
+      "charactersPresent": ["Jim Hawkins", "Long John Silver", "Dick", "Israel Hands"],
+      "setting": "Inside the apple barrel on the Hispaniola",
+      "kind": "narrative",
+      "contentNotes": ["Plans to murder", "Drinking"],
+      "index": 11,
+      "generatedBy": "claude-opus-5-6"
+    },
+    {
+      "summary": "The crew gathered to look at Treasure Island. Captain Smollett showed Silver a chart, but it was only a copy without the crosses and notes. Jim quietly asked Dr. Livesey to have him called to the cabin. There he told the doctor, squire and captain everything. The squire admitted he had been wrong. They decided to go on as if they knew nothing, find out who was honest, and use Jim to watch the crew. Only seven could surely be trusted, against nineteen.",
+      "keyEvents": [
+        "The crew sees Treasure Island for the first time",
+        "Jim tells the doctor, squire and captain about the mutiny",
+        "They agree to pretend that nothing is wrong",
+        "They count seven they can trust against nineteen"
+      ],
+      "charactersPresent": [
+        "Jim Hawkins",
+        "Long John Silver",
+        "Captain Smollett",
+        "Dr. Livesey",
+        "Squire Trelawney"
+      ],
+      "setting": "Aboard the Hispaniola near the island",
+      "kind": "narrative",
+      "contentNotes": [],
+      "index": 12,
+      "generatedBy": "claude-opus-5-6"
+    },
+    {
+      "summary": "The Hispaniola reached the island, which looked grey and gloomy, and the men towed her to an anchorage in great heat. The crew grumbled and seemed close to mutiny. Captain Smollett let them go ashore for the afternoon so that Silver could calm them down. Six men stayed aboard and thirteen went in the boats. Jim suddenly decided to slip into one of the boats. When it reached the shore he jumped out and ran, ignoring Silver's calls.",
+      "keyEvents": [
+        "The ship anchors off the gloomy island",
+        "The crew grows close to mutiny",
+        "The captain allows the men ashore",
+        "Jim sneaks into a boat and runs off alone"
+      ],
+      "charactersPresent": [
+        "Jim Hawkins",
+        "Captain Smollett",
+        "Long John Silver",
+        "Dr. Livesey",
+        "Squire Trelawney"
+      ],
+      "setting": "The anchorage of Treasure Island",
+      "kind": "narrative",
+      "contentNotes": [],
+      "index": 13,
+      "generatedBy": "claude-opus-5-6"
+    },
+    {
+      "summary": "Jim explored the island and then hid when he heard voices. Silver was trying to persuade a sailor named Tom to join the mutiny. A terrible cry came from across the marsh, and Silver said it was probably Alan, another loyal man. Tom refused to join and walked away. Silver threw his crutch at him, knocked him down, and killed him. Jim nearly fainted. When Silver blew a whistle to call his men, Jim ran, terrified.",
+      "keyEvents": [
+        "Jim explores the island",
+        "He overhears Silver pressing Tom to join the mutiny",
+        "Silver kills Tom for refusing",
+        "Jim runs away in terror"
+      ],
+      "charactersPresent": ["Jim Hawkins", "Long John Silver", "Tom"],
+      "setting": "The marsh and woods of Treasure Island",
+      "kind": "narrative",
+      "contentNotes": ["Two loyal sailors are murdered, one of them in front of Jim"],
+      "index": 14,
+      "generatedBy": "claude-opus-5-6"
+    },
+    {
+      "summary": "Jim saw a strange figure darting among the trees. It was Ben Gunn, a ragged, sunburnt man who had been marooned on the island for three years and longed for cheese. He said he was rich. He had once sailed with Flint, who had buried the treasure with six men and come back alone. Ben asked Jim to help him get home, and told him about a small boat he had made. Then a cannon fired, and Jim saw the Union Jack flying above the wood.",
+      "keyEvents": [
+        "Jim meets Ben Gunn, who was marooned three years ago",
+        "Ben says he is rich and tells about Flint",
+        "Ben mentions the boat he has made",
+        "Jim hears a cannon and sees the Union Jack"
+      ],
+      "charactersPresent": ["Jim Hawkins", "Ben Gunn"],
+      "setting": "The woods of Treasure Island",
+      "kind": "narrative",
+      "contentNotes": ["Talk of Flint killing his men"],
+      "index": 15,
+      "generatedBy": "claude-opus-5-6"
+    },
+    {
+      "summary": "Dr. Livesey told this part of the story. He and Hunter rowed ashore and found an old stockade with a log-house and a spring of water. When the doctor heard a man's death cry, he feared Jim was dead. He and the squire's party decided to leave the ship for the stockade. They loaded a small boat with food, powder and arms and made trips to shore. As they left, Captain Smollett called on Abraham Gray, who broke away from the mutineers and joined them.",
+      "keyEvents": [
+        "Dr. Livesey finds a stockade with a log-house and a spring",
+        "The loyal party decides to leave the ship",
+        "They carry stores and arms to the stockade",
+        "Abraham Gray leaves the mutineers to join them"
+      ],
+      "charactersPresent": [
+        "Dr. Livesey",
+        "Captain Smollett",
+        "Squire Trelawney",
+        "Hunter",
+        "Joyce",
+        "Redruth",
+        "Abraham Gray",
+        "Israel Hands"
+      ],
+      "setting": "The Hispaniola and the stockade",
+      "kind": "narrative",
+      "contentNotes": ["A man is heard dying in the distance"],
+      "index": 16,
+      "generatedBy": "claude-opus-5-6"
+    },
+    {
+      "summary": "On the last trip the small boat was badly overloaded and the current pushed it off course. The mutineers on the ship, including the old gunner Israel Hands, got the cannon ready. The squire, the best shot, fired at Hands but hit another man. More pirates ran along the shore to cut them off. The cannon fired, and the boat sank in shallow water. Everyone waded ashore safely, but half the powder and provisions were lost, along with three of the guns.",
+      "keyEvents": [
+        "The overloaded boat drifts off course",
+        "The mutineers aim the ship's cannon at it",
+        "The boat sinks in shallow water",
+        "The party wades ashore, losing half its stores"
+      ],
+      "charactersPresent": [
+        "Dr. Livesey",
+        "Captain Smollett",
+        "Squire Trelawney",
+        "Abraham Gray",
+        "Redruth",
+        "Israel Hands"
+      ],
+      "setting": "The boat between the ship and the island",
+      "kind": "narrative",
+      "contentNotes": ["A man is shot"],
+      "index": 17,
+      "generatedBy": "claude-opus-5-6"
+    },
+    {
+      "summary": "The doctor's party ran for the stockade and fought off a group of mutineers. The squire's old gamekeeper, Tom Redruth, was shot and died. Captain Smollett raised the British flag over the log-house and would not take it down, even though the ship's cannon fired at it all evening. Food was short. The captain wrote up his log, listing those still faithful. As the doctor wondered what had happened to Jim, Jim climbed over the stockade.",
+      "keyEvents": [
+        "The party fights its way to the stockade",
+        "Tom Redruth is shot and dies",
+        "Captain Smollett raises the British flag",
+        "Jim arrives at the stockade"
+      ],
+      "charactersPresent": [
+        "Dr. Livesey",
+        "Captain Smollett",
+        "Squire Trelawney",
+        "Abraham Gray",
+        "Redruth",
+        "Hunter",
+        "Joyce",
+        "Jim Hawkins"
+      ],
+      "setting": "The stockade",
+      "kind": "narrative",
+      "contentNotes": ["A loyal old servant dies of a gunshot wound", "Fighting with guns"],
+      "index": 18,
+      "generatedBy": "claude-opus-5-6"
+    },
+    {
+      "summary": "Jim took up the story again. Ben Gunn told him that friends must be in the stockade, since pirates would have flown the Jolly Roger, and asked for a meeting with the doctor. Jim passed the pirates' camp and noticed a white rock, then reached the log-house. He told his friends his story. The captain gave everyone work, and Redruth was buried. The doctor asked about Ben Gunn. Next morning Jim woke to hear that Silver himself was coming with a flag of truce.",
+      "keyEvents": [
+        "Ben Gunn asks Jim to arrange a meeting with the doctor",
+        "Jim joins his friends in the log-house",
+        "Captain Smollett sets everyone to work",
+        "Silver arrives with a flag of truce"
+      ],
+      "charactersPresent": [
+        "Jim Hawkins",
+        "Ben Gunn",
+        "Dr. Livesey",
+        "Captain Smollett",
+        "Squire Trelawney",
+        "Abraham Gray"
+      ],
+      "setting": "The stockade and log-house",
+      "kind": "narrative",
+      "contentNotes": ["A burial", "Drinking among the pirates"],
+      "index": 19,
+      "generatedBy": "claude-opus-5-6"
+    },
+    {
+      "summary": "Silver climbed the fence and sat down to talk with Captain Smollett. One of his men had been killed in the night, which Jim guessed was Ben Gunn's work. Silver offered to spare the loyal party if they gave him the treasure map. The captain refused and told him the pirates could not sail the ship or win the fight, and ordered him out. No one would help Silver stand up. He crawled to the porch to get up, and stamped off furious, promising to attack within the hour.",
+      "keyEvents": [
+        "Silver comes to talk under a flag of truce",
+        "He asks for the treasure map in return for safety",
+        "Captain Smollett refuses",
+        "Silver leaves in a rage and threatens an attack"
+      ],
+      "charactersPresent": ["Jim Hawkins", "Long John Silver", "Captain Smollett", "Abraham Gray"],
+      "setting": "The stockade",
+      "kind": "narrative",
+      "contentNotes": ["Threats", "Mention of a killing", "Silver's disability is treated harshly"],
+      "index": 20,
+      "generatedBy": "claude-opus-5-6"
+    },
+    {
+      "summary": "Captain Smollett gave everyone a post in the log-house. The pirates fired from the woods, then rushed over the fence. There was hard fighting with guns and cutlasses, and Jim ran outside with a cutlass in his hand. Gray and the doctor drove the attackers back, and those left ran for the woods. Joyce had been killed and Hunter was badly hurt, and the captain was wounded. Five pirates had fallen, so the odds were now better.",
+      "keyEvents": [
+        "The pirates rush the stockade",
+        "Jim and his friends defend the log-house",
+        "The attackers are driven off",
+        "Captain Smollett is wounded"
+      ],
+      "charactersPresent": [
+        "Jim Hawkins",
+        "Captain Smollett",
+        "Dr. Livesey",
+        "Squire Trelawney",
+        "Abraham Gray",
+        "Hunter",
+        "Joyce",
+        "Job Anderson"
+      ],
+      "setting": "The stockade",
+      "kind": "narrative",
+      "contentNotes": ["A battle in which several men are killed or wounded"],
+      "index": 21,
+      "generatedBy": "claude-opus-5-6"
+    },
+    {
+      "summary": "Hunter was dying after the battle. Dr. Livesey took the map and his weapons and walked into the woods, and Jim guessed he was going to see Ben Gunn. Hot and restless, Jim filled his pockets with biscuit, took two pistols, and slipped away. He found Ben Gunn's little homemade boat, a coracle, hidden near the white rock. He decided to paddle out in the dark and cut the Hispaniola loose, so that the pirates could not sail away.",
+      "keyEvents": [
+        "Dr. Livesey goes off to meet Ben Gunn",
+        "Jim slips out of the stockade",
+        "He finds Ben Gunn's homemade boat",
+        "He plans to cut the ship adrift"
+      ],
+      "charactersPresent": ["Jim Hawkins", "Dr. Livesey", "Abraham Gray", "Captain Smollett"],
+      "setting": "The stockade and the shore",
+      "kind": "narrative",
+      "contentNotes": ["A man dies of his wounds", "Jim leaves without permission"],
+      "index": 22,
+      "generatedBy": "claude-opus-5-6"
+    },
+    {
+      "summary": "The coracle was hard to steer, but the tide carried Jim to the ship. He began cutting the anchor rope and waited for the wind to slacken it. Inside, Israel Hands and another man were drunk and quarrelling. Jim cut the last strands, then looked in at the cabin window and saw the two men fighting. The ship and the coracle were swept along the channel toward the open sea. Jim lay down in the bottom of the boat and at last fell asleep.",
+      "keyEvents": [
+        "Jim paddles to the ship in the dark",
+        "He cuts the anchor rope",
+        "He sees two pirates fighting in the cabin",
+        "The current sweeps him out to sea"
+      ],
+      "charactersPresent": ["Jim Hawkins", "Israel Hands"],
+      "setting": "The anchorage at night",
+      "kind": "narrative",
+      "contentNotes": ["Drunkenness", "Two men fight violently"],
+      "index": 23,
+      "generatedBy": "claude-opus-5-6"
+    },
+    {
+      "summary": "Jim woke to find himself drifting along the rocky coast. He learned to let the light boat ride the waves and paddle only in the smooth places. Tired and very thirsty, he then saw the Hispaniola sailing wildly with nobody steering. He decided to catch her and take her back. After a long chase, the ship swung toward him. He leapt for the bowsprit just as she struck the coracle and sank it, leaving him aboard with no way back.",
+      "keyEvents": [
+        "Jim wakes adrift off the island",
+        "He learns to ride the waves in the tiny boat",
+        "He sees the Hispaniola sailing with no one at the helm",
+        "He leaps aboard as the ship sinks his boat"
+      ],
+      "charactersPresent": ["Jim Hawkins"],
+      "setting": "The sea off Treasure Island",
+      "kind": "narrative",
+      "contentNotes": ["A child in danger at sea"],
+      "index": 24,
+      "generatedBy": "claude-opus-5-6"
+    },
+    {
+      "summary": "Jim found two pirates on deck. O'Brien, in a red cap, was dead, and Israel Hands was wounded. Jim gave Hands a drink and announced that he was now captain. He pulled down the Jolly Roger and threw it into the sea. The two made a bargain: Jim would give Hands food and drink and bandage his wound, and Hands would show him how to sail the ship to North Inlet. Jim was proud, but Hands kept watching him with a sly smile.",
+      "keyEvents": [
+        "Jim finds Israel Hands wounded and the other pirate dead",
+        "He takes command and pulls down the Jolly Roger",
+        "Hands agrees to help sail to North Inlet",
+        "Jim notices Hands's sly smile"
+      ],
+      "charactersPresent": ["Jim Hawkins", "Israel Hands"],
+      "setting": "Aboard the Hispaniola",
+      "kind": "narrative",
+      "contentNotes": ["A dead body", "An injured man", "Drinking"],
+      "index": 25,
+      "generatedBy": "claude-opus-5-6"
+    },
+    {
+      "summary": "Hands sent Jim below for wine, and Jim secretly saw him hide a knife. They needed each other to beach the ship, so Jim said nothing. As the ship ran into North Inlet, Hands attacked. Jim dodged him around the mast, and when the ship tipped over he climbed the rigging and reloaded his pistols. Hands threw the knife and pinned Jim by the shoulder to the mast. Jim's pistols went off, and Hands fell into the water.",
+      "keyEvents": [
+        "Jim sees Hands hide a knife",
+        "They run the ship aground in North Inlet",
+        "Hands attacks and Jim climbs the rigging",
+        "Jim's pistols go off and Hands falls into the water"
+      ],
+      "charactersPresent": ["Jim Hawkins", "Israel Hands"],
+      "setting": "The Hispaniola in North Inlet",
+      "kind": "narrative",
+      "contentNotes": ["A man tries to kill Jim", "Jim is wounded and shoots a man, who dies"],
+      "index": 26,
+      "generatedBy": "claude-opus-5-6"
+    },
+    {
+      "summary": "Jim freed himself, bandaged his shoulder, and pushed O'Brien's body overboard. He left the ship safely aground and waded ashore. Walking back by moonlight, he saw the glow of a large fire and found no proper watch at the log-house. He crept inside in the dark, meaning to lie down in his own place. His foot touched a sleeper, and a shrill voice screamed \"Pieces of eight!\" It was Silver's parrot. Jim had walked into the pirates' hands.",
+      "keyEvents": [
+        "Jim leaves the ship safely aground",
+        "He walks back to the stockade by moonlight",
+        "He creeps into the dark log-house",
+        "Silver's parrot wakes the pirates and Jim is caught"
+      ],
+      "charactersPresent": ["Jim Hawkins", "Long John Silver"],
+      "setting": "North Inlet, the woods, and the log-house",
+      "kind": "narrative",
+      "contentNotes": ["Jim's wound", "A dead body is put overboard"],
+      "index": 27,
+      "generatedBy": "claude-opus-5-6"
+    },
+    {
+      "summary": "Six pirates were left in the log-house. Silver said the doctor had made a deal, giving up the log-house and stores, and that Jim's friends were angry with him. Jim boldly told them that he had overheard the plot and taken the ship. Tom Morgan drew a knife, but Silver stopped him and defied the others. They went outside to hold a council. Silver whispered that he would save Jim if Jim would help save him from hanging, and said the doctor had given him the map.",
+      "keyEvents": [
+        "Jim is a prisoner of the pirates",
+        "He boldly admits all he has done",
+        "Silver protects Jim from the others",
+        "Silver and Jim make a secret bargain"
+      ],
+      "charactersPresent": ["Jim Hawkins", "Long John Silver", "Tom Morgan", "Dick"],
+      "setting": "The log-house at night",
+      "kind": "narrative",
+      "contentNotes": ["Pirates threaten to kill Jim", "Talk of hanging"],
+      "index": 28,
+      "generatedBy": "claude-opus-5-6"
+    },
+    {
+      "summary": "The pirates handed Silver the black spot, cut from a page of Dick's Bible, and said he was no longer their leader. George Merry listed their complaints. Silver answered each one, then threw down the treasure map that Dr. Livesey had given him. The pirates were overjoyed and chose Silver as captain again. Jim could not understand why the doctor had given up the map. Silver gave Jim the black spot to keep, and they all lay down to sleep.",
+      "keyEvents": [
+        "The pirates give Silver the black spot",
+        "Silver answers their complaints",
+        "He shows them the treasure map",
+        "They cheer and keep him as captain"
+      ],
+      "charactersPresent": [
+        "Jim Hawkins",
+        "Long John Silver",
+        "George Merry",
+        "Dick",
+        "Tom Morgan"
+      ],
+      "setting": "The log-house",
+      "kind": "narrative",
+      "contentNotes": ["Drinking", "A Bible is cut up"],
+      "index": 29,
+      "generatedBy": "claude-opus-5-6"
+    },
+    {
+      "summary": "In the morning Dr. Livesey came to treat the sick pirates, and was surprised to find Jim. Silver let them speak alone at the fence after Jim gave his word not to run. The doctor scolded Jim, then urged him to escape, but Jim would not break his promise. He told the doctor where the ship was. The doctor said Jim had saved their lives again. He warned Silver to look out for trouble when he found the treasure, and to keep Jim close.",
+      "keyEvents": [
+        "Dr. Livesey visits the sick pirates",
+        "He urges Jim to escape",
+        "Jim keeps his promise to Silver",
+        "The doctor warns Silver about the treasure hunt"
+      ],
+      "charactersPresent": [
+        "Jim Hawkins",
+        "Dr. Livesey",
+        "Long John Silver",
+        "George Merry",
+        "Dick",
+        "Tom Morgan"
+      ],
+      "setting": "The stockade",
+      "kind": "narrative",
+      "contentNotes": ["Illness", "Characters fear punishment and death"],
+      "index": 30,
+      "generatedBy": "claude-opus-5-6"
+    },
+    {
+      "summary": "The pirates set off with picks and shovels to find the treasure, with Jim tied to Silver by a rope. Silver seemed ready to change sides again if it suited him. Following the map's clues, they climbed toward a tall tree on the Spy-glass hill. On the way they found a skeleton stretched out in a straight line like a pointer. Silver saw that Flint had laid out one of his own men to show the direction. The pirates walked on, frightened.",
+      "keyEvents": [
+        "The treasure hunt begins with Jim on a rope",
+        "The pirates follow the clues on the map",
+        "They find a skeleton laid out as a pointer",
+        "Fear of Flint spreads among them"
+      ],
+      "charactersPresent": ["Jim Hawkins", "Long John Silver", "George Merry", "Tom Morgan"],
+      "setting": "The slopes of the Spy-glass hill",
+      "kind": "narrative",
+      "contentNotes": ["A human skeleton", "Talk of Flint's murders"],
+      "index": 31,
+      "generatedBy": "claude-opus-5-6"
+    },
+    {
+      "summary": "While the pirates rested, a thin, high voice among the trees sang Flint's song, then called out his last words. The men were terrified, thinking it was a ghost. Silver noticed that the voice had an echo, so it could not be a spirit, and decided that it sounded like Ben Gunn. The pirates took heart and went on. As they came near the tall tree they began to run. They found only a great empty pit. The treasure was gone.",
+      "keyEvents": [
+        "A mysterious voice sings Flint's song",
+        "Silver guesses that it is Ben Gunn",
+        "The pirates race toward the tall tree",
+        "They find an empty pit where the treasure was"
+      ],
+      "charactersPresent": [
+        "Jim Hawkins",
+        "Long John Silver",
+        "George Merry",
+        "Dick",
+        "Tom Morgan"
+      ],
+      "setting": "The high ground near the tall tree",
+      "kind": "narrative",
+      "contentNotes": ["Fear of ghosts", "Silver looks ready to kill Jim"],
+      "index": 32,
+      "generatedBy": "claude-opus-5-6"
+    },
+    {
+      "summary": "Silver quickly gave Jim a pistol and changed sides. George Merry led the angry pirates against them, but shots came from the trees and Merry and another man fell. The other three ran. Dr. Livesey, Gray and Ben Gunn had saved Jim and Silver. Ben Gunn had found the treasure long before and moved it to his cave, which was why the doctor had given up the map. They all rowed to the cave, where Captain Smollett waited beside the gold.",
+      "keyEvents": [
+        "Silver changes sides and gives Jim a pistol",
+        "Dr. Livesey, Gray and Ben Gunn rescue them",
+        "They learn that Ben Gunn moved the treasure long ago",
+        "They reach the cave full of gold"
+      ],
+      "charactersPresent": [
+        "Jim Hawkins",
+        "Long John Silver",
+        "Dr. Livesey",
+        "Abraham Gray",
+        "Ben Gunn",
+        "George Merry",
+        "Squire Trelawney",
+        "Captain Smollett"
+      ],
+      "setting": "The empty pit and Ben Gunn's cave",
+      "kind": "narrative",
+      "contentNotes": ["Two pirates are shot dead"],
+      "index": 33,
+      "generatedBy": "claude-opus-5-6"
+    },
+    {
+      "summary": "For days they carried the gold to the ship, while Jim sorted the many kinds of coins. The last three pirates were left on the island with supplies. The Hispaniola sailed to a port in Spanish America, where Silver slipped away with a sack of coins, helped by Ben Gunn. The rest reached Bristol and shared the treasure. Jim said he never wanted to go back, and still dreamed of the surf and the parrot crying \"Pieces of eight!\"",
+      "keyEvents": [
+        "The friends load the treasure onto the ship",
+        "The last three pirates are left behind with supplies",
+        "Silver slips away with a sack of coins",
+        "The Hispaniola returns to Bristol and the treasure is shared"
+      ],
+      "charactersPresent": [
+        "Jim Hawkins",
+        "Long John Silver",
+        "Dr. Livesey",
+        "Squire Trelawney",
+        "Captain Smollett",
+        "Ben Gunn",
+        "Abraham Gray"
+      ],
+      "setting": "Treasure Island, a Spanish American port, and Bristol",
+      "kind": "narrative",
+      "contentNotes": [
+        "Dated racial terms for the people of the port and for Silver's wife",
+        "Men are marooned"
+      ],
+      "index": 34,
+      "generatedBy": "claude-opus-5-6"
+    }
+  ],
+  "synopsis": "Jim Hawkins helps at his parents' inn, where an old pirate, Billy Bones, dies and leaves a map to Captain Flint's buried treasure. Squire Trelawney and Dr. Livesey buy a ship, the Hispaniola, and take Jim as cabin-boy. Hidden in an apple barrel, Jim learns that the friendly one-legged cook, Long John Silver, is a pirate planning a mutiny. On the island, Jim meets Ben Gunn, a marooned sailor, while his friends defend a stockade against the pirates. Jim sneaks off, cuts the ship loose, and brings it to a safe bay, but is captured by Silver, who protects him. The pirates follow the map to an empty pit, because Ben Gunn has already moved the gold. Jim's friends rescue him and sail home with the treasure. Silver, always changing sides, slips away with a sack of coins.",
+  "majorArcs": [
+    "The old pirate's map",
+    "Silver's secret mutiny",
+    "The fight for the stockade",
+    "Jim captures the ship",
+    "The hunt for Flint's treasure",
+    "Silver's changing loyalties"
+  ]
+}

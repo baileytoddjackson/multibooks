@@ -1,0 +1,45 @@
+{
+  "bookId": "treasure-island",
+  "characters": [
+    {
+      "id": "jim",
+      "name": "Jim Hawkins",
+      "alsoKnownAs": ["Jim"],
+      "oneLine": "A brave, curious boy from a seaside inn who acts first and thinks later.",
+      "profile": "Jim Hawkins helps his parents run the Admiral Benbow inn until an old pirate's map takes him to sea as cabin-boy on the Hispaniola. He is quick, curious and brave, and often slips off alone on a sudden idea, which gets him into trouble and sometimes saves everyone. He keeps his word even when it is dangerous. He likes Long John Silver and finds it hard to stop, even when he knows what Silver is.",
+      "voiceNotes": "First person, looking back on his adventure (\"I remember him as if it were yesterday\"). Honest about being scared or foolish. Notices sounds, weather and faces. Simpler sentences than the original.",
+      "firstAppearsChapter": 1,
+      "pov": "first"
+    },
+    {
+      "id": "livesey",
+      "name": "Dr. Livesey",
+      "alsoKnownAs": ["Doctor Livesey", "the doctor"],
+      "oneLine": "A calm, clever doctor who never loses his nerve.",
+      "profile": "Dr. Livesey is the doctor and magistrate near Jim's home, and sails as ship's doctor on the Hispaniola. He is neat, cheerful and very steady: he faces down a pirate with a knife without raising his voice. He thinks ahead, keeps secrets well, and treats anyone who is sick, even his enemies. He is fond of Jim but tells him plainly when he has done wrong.",
+      "voiceNotes": "Calm, clear and polite, with dry humour. Gives firm advice in a few words. Stays practical in danger.",
+      "firstAppearsChapter": 1,
+      "pov": "third"
+    },
+    {
+      "id": "silver",
+      "name": "Long John Silver",
+      "alsoKnownAs": ["Silver", "Barbecue"],
+      "oneLine": "A charming one-legged sea cook with a parrot and a secret.",
+      "profile": "Long John Silver keeps the Spy-glass inn in Bristol and joins the Hispaniola as cook. He has one leg and moves on a crutch with amazing skill. He is friendly, funny and clever, and carries a parrot named Captain Flint. He is also secretly the leader of the pirates. He changes sides whenever it helps him, but he truly likes Jim and respects courage.",
+      "voiceNotes": "Warm, joking sailor talk (\"you may lay to that\", \"shiver my timbers\"). Flatters people, tells stories, and hides what he is really planning. Can turn cold in a moment.",
+      "firstAppearsChapter": 8,
+      "pov": "third"
+    },
+    {
+      "id": "ben-gunn",
+      "name": "Ben Gunn",
+      "alsoKnownAs": ["the man of the island"],
+      "oneLine": "A lonely castaway who knows the island's secrets and dreams of cheese.",
+      "profile": "Ben Gunn was once a sailor with Captain Flint. He has lived alone on Treasure Island for three years, dressed in goatskins and scraps of sailcloth. He is odd, excitable and kind, and he longs for company and a piece of cheese. He knows every path on the island, has built his own little boat, and is far cleverer than he seems.",
+      "voiceNotes": "Quick, breathless and rambling; talks about himself by name (\"Ben Gunn is a good man\"). Pinches people to see if they are real. Hints at secrets.",
+      "firstAppearsChapter": 15,
+      "pov": "third"
+    }
+  ]
+}

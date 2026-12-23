@@ -62,7 +62,7 @@ npm run content:maps           # the Adventure Mode entry choice via the Batch A
 npm run content:validate       # check everything (also runs in `npm test`)
 ```
 
-All of these accept `--book alice|odyssey|moby-dick|sherlock`.
+All of these accept `--book alice|odyssey|moby-dick|sherlock|treasure-island|wizard-of-oz`.
 
 - **Summaries need `ANTHROPIC_API_KEY`** in `.env.local`. Without a key, the script writes
   placeholder summaries (marked `generatedBy: "placeholder"`) so the rest of the app still works.
@@ -70,6 +70,9 @@ All of these accept `--book alice|odyssey|moby-dick|sherlock`.
   about $0.05 with Claude Haiku 5.5 through the Batch API. Batches are resumable if interrupted.
 - **Models** are set by `MODEL_RUNTIME` and `MODEL_OFFLINE` (default `claude-haiku-5-5`). Per-model
   API differences live in `lib/llm/models.ts`; prices for the budget cap are in `lib/llm/pricing.ts`.
+- **Treasure Island and Oz** have summaries and entry choices written by Claude Opus 5.6 in a coding
+  session (`generatedBy: "claude-opus-5-6"`), not by these scripts. To redo them with the scripts,
+  run `content:summaries -- --force` and `content:maps` with `--book <id>`.
 - **Characters** (`content/books/<id>/characters.json`) are a hand-curated cast of four per book.
   `firstAppearsChapter` stops readers picking a character before they're in the story.
 - **Adventure maps** hold each book's entry choice: one choice point in the opening chapter, where
@@ -80,12 +83,14 @@ All of these accept `--book alice|odyssey|moby-dick|sherlock`.
 - **Paragraph ids** (`c003p017`) are stable anchors used by adventure maps. If you change the
   cleaning rules, re-run `content:validate`.
 
-| Book                              | Source                                 | Notes                                                                     |
-| --------------------------------- | -------------------------------------- | ------------------------------------------------------------------------- |
-| Alice's Adventures in Wonderland  | Gutenberg #11                          | Poems keep their line breaks                                              |
-| The Odyssey                       | Gutenberg #1727 (Samuel Butler, prose) | Uses Roman names (Ulysses, Minerva). Prefaces and footnotes are stripped  |
-| Moby-Dick                         | Gutenberg #2701                        | Etymology and Extracts front matter skipped; Epilogue kept as chapter 136 |
-| The Adventures of Sherlock Holmes | Gutenberg #1661                        | Each of the 12 stories is a chapter; numbered parts become scene breaks   |
+| Book                              | Source                                 | Notes                                                                                                   |
+| --------------------------------- | -------------------------------------- | ------------------------------------------------------------------------------------------------------- |
+| Alice's Adventures in Wonderland  | Gutenberg #11                          | Poems keep their line breaks                                                                            |
+| The Odyssey                       | Gutenberg #1727 (Samuel Butler, prose) | Uses Roman names (Ulysses, Minerva). Prefaces and footnotes are stripped                                |
+| Moby-Dick                         | Gutenberg #2701                        | Etymology and Extracts front matter skipped; Epilogue kept as chapter 136                               |
+| The Adventures of Sherlock Holmes | Gutenberg #1661                        | Each of the 12 stories is a chapter; numbered parts become scene breaks                                 |
+| Treasure Island                   | Gutenberg #120                         | Dedication, opening poem and part headings skipped; capitals used for ships and emphasis become italics |
+| The Wonderful Wizard of Oz        | Gutenberg #55                          | Author's introduction skipped                                                                           |
 
 ### Adding a book
 

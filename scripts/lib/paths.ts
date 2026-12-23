@@ -10,6 +10,8 @@ export const BOOK_SOURCES = {
   odyssey: { gutenbergId: 1727 },
   "moby-dick": { gutenbergId: 2701 },
   sherlock: { gutenbergId: 1661 },
+  "treasure-island": { gutenbergId: 120 },
+  "wizard-of-oz": { gutenbergId: 55 },
 } as const;
 
 export type ScriptBookId = keyof typeof BOOK_SOURCES;

@@ -1,0 +1,174 @@
+{
+  "bookId": "wizard-of-oz",
+  "totalWords": 39241,
+  "chapters": [
+    {
+      "index": 1,
+      "title": "The Cyclone",
+      "wordCount": 1142,
+      "pages": 2,
+      "wordsBefore": 0
+    },
+    {
+      "index": 2,
+      "title": "The Council with the Munchkins",
+      "wordCount": 2005,
+      "pages": 3,
+      "wordsBefore": 1142
+    },
+    {
+      "index": 3,
+      "title": "How Dorothy Saved the Scarecrow",
+      "wordCount": 1958,
+      "pages": 3,
+      "wordsBefore": 3147
+    },
+    {
+      "index": 4,
+      "title": "The Road Through the Forest",
+      "wordCount": 1447,
+      "pages": 2,
+      "wordsBefore": 5105
+    },
+    {
+      "index": 5,
+      "title": "The Rescue of the Tin Woodman",
+      "wordCount": 2063,
+      "pages": 3,
+      "wordsBefore": 6552
+    },
+    {
+      "index": 6,
+      "title": "The Cowardly Lion",
+      "wordCount": 1500,
+      "pages": 2,
+      "wordsBefore": 8615
+    },
+    {
+      "index": 7,
+      "title": "The Journey to the Great Oz",
+      "wordCount": 1799,
+      "pages": 3,
+      "wordsBefore": 10115
+    },
+    {
+      "index": 8,
+      "title": "The Deadly Poppy Field",
+      "wordCount": 1932,
+      "pages": 3,
+      "wordsBefore": 11914
+    },
+    {
+      "index": 9,
+      "title": "The Queen of the Field Mice",
+      "wordCount": 1386,
+      "pages": 2,
+      "wordsBefore": 13846
+    },
+    {
+      "index": 10,
+      "title": "The Guardian of the Gate",
+      "wordCount": 1952,
+      "pages": 3,
+      "wordsBefore": 15232
+    },
+    {
+      "index": 11,
+      "title": "The Wonderful City of Oz",
+      "wordCount": 3611,
+      "pages": 5,
+      "wordsBefore": 17184
+    },
+    {
+      "index": 12,
+      "title": "The Search for the Wicked Witch",
+      "wordCount": 3676,
+      "pages": 5,
+      "wordsBefore": 20795
+    },
+    {
+      "index": 13,
+      "title": "The Rescue",
+      "wordCount": 1192,
+      "pages": 2,
+      "wordsBefore": 24471
+    },
+    {
+      "index": 14,
+      "title": "The Winged Monkeys",
+      "wordCount": 1896,
+      "pages": 3,
+      "wordsBefore": 25663
+    },
+    {
+      "index": 15,
+      "title": "The Discovery of Oz, the Terrible",
+      "wordCount": 2761,
+      "pages": 4,
+      "wordsBefore": 27559
+    },
+    {
+      "index": 16,
+      "title": "The Magic Art of the Great Humbug",
+      "wordCount": 924,
+      "pages": 1,
+      "wordsBefore": 30320
+    },
+    {
+      "index": 17,
+      "title": "How the Balloon Was Launched",
+      "wordCount": 1153,
+      "pages": 2,
+      "wordsBefore": 31244
+    },
+    {
+      "index": 18,
+      "title": "Away to the South",
+      "wordCount": 1166,
+      "pages": 2,
+      "wordsBefore": 32397
+    },
+    {
+      "index": 19,
+      "title": "Attacked by the Fighting Trees",
+      "wordCount": 1014,
+      "pages": 2,
+      "wordsBefore": 33563
+    },
+    {
+      "index": 20,
+      "title": "The Dainty China Country",
+      "wordCount": 1505,
+      "pages": 2,
+      "wordsBefore": 34577
+    },
+    {
+      "index": 21,
+      "title": "The Lion Becomes the King of Beasts",
+      "wordCount": 893,
+      "pages": 2,
+      "wordsBefore": 36082
+    },
+    {
+      "index": 22,
+      "title": "The Country of the Quadlings",
+      "wordCount": 937,
+      "pages": 1,
+      "wordsBefore": 36975
+    },
+    {
+      "index": 23,
+      "title": "Glinda The Good Witch Grants Dorothy’s Wish",
+      "wordCount": 1255,
+      "pages": 2,
+      "wordsBefore": 37912
+    },
+    {
+      "index": 24,
+      "title": "Home Again",
+      "wordCount": 74,
+      "pages": 1,
+      "wordsBefore": 39167
+    }
+  ]
+}

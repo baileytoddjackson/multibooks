@@ -1,0 +1,244 @@
+{
+  "bookId": "treasure-island",
+  "totalWords": 68512,
+  "chapters": [
+    {
+      "index": 1,
+      "title": "The Old Sea-dog at the Admiral Benbow",
+      "wordCount": 2229,
+      "pages": 4,
+      "wordsBefore": 0
+    },
+    {
+      "index": 2,
+      "title": "Black Dog Appears and Disappears",
+      "wordCount": 2262,
+      "pages": 4,
+      "wordsBefore": 2229
+    },
+    {
+      "index": 3,
+      "title": "The Black Spot",
+      "wordCount": 2176,
+      "pages": 3,
+      "wordsBefore": 4491
+    },
+    {
+      "index": 4,
+      "title": "The Sea-chest",
+      "wordCount": 2155,
+      "pages": 3,
+      "wordsBefore": 6667
+    },
+    {
+      "index": 5,
+      "title": "The Last of the Blind Man",
+      "wordCount": 1862,
+      "pages": 3,
+      "wordsBefore": 8822
+    },
+    {
+      "index": 6,
+      "title": "The Captain’s Papers",
+      "wordCount": 1983,
+      "pages": 3,
+      "wordsBefore": 10684
+    },
+    {
+      "index": 7,
+      "title": "I Go to Bristol",
+      "wordCount": 1851,
+      "pages": 3,
+      "wordsBefore": 12667
+    },
+    {
+      "index": 8,
+      "title": "At the Sign of the Spy-glass",
+      "wordCount": 1791,
+      "pages": 3,
+      "wordsBefore": 14518
+    },
+    {
+      "index": 9,
+      "title": "Powder and Arms",
+      "wordCount": 1726,
+      "pages": 2,
+      "wordsBefore": 16309
+    },
+    {
+      "index": 10,
+      "title": "The Voyage",
+      "wordCount": 1949,
+      "pages": 3,
+      "wordsBefore": 18035
+    },
+    {
+      "index": 11,
+      "title": "What I Heard in the Apple-Barrel",
+      "wordCount": 2089,
+      "pages": 3,
+      "wordsBefore": 19984
+    },
+    {
+      "index": 12,
+      "title": "Council of War",
+      "wordCount": 1853,
+      "pages": 3,
+      "wordsBefore": 22073
+    },
+    {
+      "index": 13,
+      "title": "How I Began My Shore Adventure",
+      "wordCount": 1806,
+      "pages": 3,
+      "wordsBefore": 23926
+    },
+    {
+      "index": 14,
+      "title": "The First Blow",
+      "wordCount": 1936,
+      "pages": 3,
+      "wordsBefore": 25732
+    },
+    {
+      "index": 15,
+      "title": "The Man of the Island",
+      "wordCount": 2257,
+      "pages": 3,
+      "wordsBefore": 27668
+    },
+    {
+      "index": 16,
+      "title": "Narrative Continued by the Doctor: How the Ship Was Abandoned",
+      "wordCount": 1653,
+      "pages": 2,
+      "wordsBefore": 29925
+    },
+    {
+      "index": 17,
+      "title": "Narrative Continued by the Doctor: The Jolly-boat’s Last Trip",
+      "wordCount": 1487,
+      "pages": 2,
+      "wordsBefore": 31578
+    },
+    {
+      "index": 18,
+      "title": "Narrative Continued by the Doctor: End of the First Day’s Fighting",
+      "wordCount": 1490,
+      "pages": 2,
+      "wordsBefore": 33065
+    },
+    {
+      "index": 19,
+      "title": "Narrative Resumed by Jim Hawkins: The Garrison in the Stockade",
+      "wordCount": 2027,
+      "pages": 3,
+      "wordsBefore": 34555
+    },
+    {
+      "index": 20,
+      "title": "Silver’s Embassy",
+      "wordCount": 1902,
+      "pages": 3,
+      "wordsBefore": 36582
+    },
+    {
+      "index": 21,
+      "title": "The Attack",
+      "wordCount": 2024,
+      "pages": 3,
+      "wordsBefore": 38484
+    },
+    {
+      "index": 22,
+      "title": "How I Began My Sea Adventure",
+      "wordCount": 2103,
+      "pages": 3,
+      "wordsBefore": 40508
+    },
+    {
+      "index": 23,
+      "title": "The Ebb-tide Runs",
+      "wordCount": 1598,
+      "pages": 2,
+      "wordsBefore": 42611
+    },
+    {
+      "index": 24,
+      "title": "The Cruise of the Coracle",
+      "wordCount": 1993,
+      "pages": 3,
+      "wordsBefore": 44209
+    },
+    {
+      "index": 25,
+      "title": "I Strike the Jolly Roger",
+      "wordCount": 1718,
+      "pages": 2,
+      "wordsBefore": 46202
+    },
+    {
+      "index": 26,
+      "title": "Israel Hands",
+      "wordCount": 2964,
+      "pages": 4,
+      "wordsBefore": 47920
+    },
+    {
+      "index": 27,
+      "title": "“Pieces of Eight”",
+      "wordCount": 2174,
+      "pages": 3,
+      "wordsBefore": 50884
+    },
+    {
+      "index": 28,
+      "title": "In the Enemy’s Camp",
+      "wordCount": 2770,
+      "pages": 4,
+      "wordsBefore": 53058
+    },
+    {
+      "index": 29,
+      "title": "The Black Spot Again",
+      "wordCount": 2141,
+      "pages": 3,
+      "wordsBefore": 55828
+    },
+    {
+      "index": 30,
+      "title": "On Parole",
+      "wordCount": 2349,
+      "pages": 3,
+      "wordsBefore": 57969
+    },
+    {
+      "index": 31,
+      "title": "The Treasure-hunt—Flint’s Pointer",
+      "wordCount": 2292,
+      "pages": 3,
+      "wordsBefore": 60318
+    },
+    {
+      "index": 32,
+      "title": "The Treasure-hunt—The Voice Among the Trees",
+      "wordCount": 1973,
+      "pages": 3,
+      "wordsBefore": 62610
+    },
+    {
+      "index": 33,
+      "title": "The Fall of a Chieftain",
+      "wordCount": 2016,
+      "pages": 3,
+      "wordsBefore": 64583
+    },
+    {
+      "index": 34,
+      "title": "And Last",
+      "wordCount": 1913,
+      "pages": 3,
+      "wordsBefore": 66599
+    }
+  ]
+}

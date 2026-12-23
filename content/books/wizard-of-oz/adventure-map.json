@@ -1,0 +1,67 @@
+{
+  "bookId": "wizard-of-oz",
+  "version": 1,
+  "generatedBy": "claude-opus-5-6",
+  "choicePoints": [
+    {
+      "id": "cp01",
+      "chapter": 1,
+      "anchorAfter": "c001p018",
+      "rejoinAt": "c001p020",
+      "prompt": "The house is floating high inside the cyclone, with Dorothy and Toto all alone in it. What should Dorothy do?",
+      "isIntro": true,
+      "availableCharacters": ["dorothy"],
+      "plotOptions": [
+        {
+          "id": "p1",
+          "label": "Look out of the window to see where they are going",
+          "detourBrief": "Through the whirling clouds Dorothy sees a country in bright patches of blue, yellow, red and green, with a sparkling city in the middle. Winged shapes are flying up to look at the house. One of them taps on the glass. Dorothy must decide whether to open the window, and the house begins to drift toward the yellow land.",
+          "mustPreserve": [
+            "Dorothy is a kind, sensible girl from Kansas who loves her dog, Toto.",
+            "The Land of Oz is a magic country cut off from the rest of the world."
+          ]
+        },
+        {
+          "id": "p2",
+          "label": "Try to steer the house with a bedsheet sail",
+          "detourBrief": "Dorothy ties a sheet to the broom and pushes it out of the door. It catches the wind and the house swings around like a ship. She and Toto learn to steer it, wobbling over a wide desert. They set down on the edge of a forest where the trees seem to whisper to one another, far from any road.",
+          "mustPreserve": [
+            "Dorothy is a kind, sensible girl from Kansas who loves her dog, Toto.",
+            "Dorothy wants to get back to Aunt Em and Uncle Henry."
+          ]
+        },
+        {
+          "id": "p3",
+          "label": "Call out in case someone is riding the storm too",
+          "detourBrief": "Dorothy shouts into the wind, and a voice answers. A small, polite person in a round blue hat with bells is clinging to the chimney. He was swept up by the same storm and is on his way home to the Munchkins. Dorothy helps him inside, and he tells her about a country of witches and wizards just below them.",
+          "mustPreserve": [
+            "Dorothy is a kind, sensible girl from Kansas who loves her dog, Toto.",
+            "The Land of Oz is a magic country cut off from the rest of the world."
+          ]
+        }
+      ],
+      "characterOptions": {
+        "dorothy": [
+          {
+            "id": "dorothy-1",
+            "label": "Hug Toto tight and pack a basket for wherever they land",
+            "detourBrief": "Dorothy tells Toto that it is best to be ready. She fills a basket with bread, a ball of string, and Aunt Em's little bell. The house settles as softly as a feather on the bank of a strange river. When she rings the bell to call for help, something unexpected comes out of the reeds to answer it.",
+            "mustPreserve": [
+              "Dorothy is a kind, sensible girl from Kansas who loves her dog, Toto.",
+              "Dorothy wants to get back to Aunt Em and Uncle Henry."
+            ]
+          },
+          {
+            "id": "dorothy-2",
+            "label": "Peek down through the trap door to see what is below",
+            "detourBrief": "Dorothy lies flat on the floor and looks through the crack. The still air in the middle of the storm holds the house up like a cushion, and far below a yellow road winds toward a green glow. Toto barks at it. Dorothy decides that a road must lead to people who can help, and plans how to reach it.",
+            "mustPreserve": [
+              "Dorothy is a kind, sensible girl from Kansas who loves her dog, Toto.",
+              "The Land of Oz is a magic country cut off from the rest of the world."
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

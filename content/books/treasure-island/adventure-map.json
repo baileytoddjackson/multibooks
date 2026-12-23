@@ -1,0 +1,87 @@
+{
+  "bookId": "treasure-island",
+  "version": 1,
+  "generatedBy": "claude-opus-5-6",
+  "choicePoints": [
+    {
+      "id": "cp01",
+      "chapter": 1,
+      "anchorAfter": "c001p017",
+      "rejoinAt": "c001p021",
+      "prompt": "The captain has roared for silence, and the whole parlour is holding its breath. What should happen next?",
+      "isIntro": true,
+      "availableCharacters": ["jim", "livesey"],
+      "plotOptions": [
+        {
+          "id": "p1",
+          "label": "Send Jim upstairs for a look at the captain's sea-chest",
+          "detourBrief": "While every eye is on the captain, Jim slips up the dark stairs. The great chest is locked, but a corner of an old chart pokes out from under the lid, showing part of an island. A floorboard creaks behind him. Someone else at the inn is interested in the chest too, and Jim must decide whom to trust.",
+          "mustPreserve": [
+            "Jim is a brave, curious boy whose parents run the Admiral Benbow inn.",
+            "The captain is a gruff old seaman who guards a locked sea-chest."
+          ]
+        },
+        {
+          "id": "p2",
+          "label": "Have a stranger knock loudly at the inn door",
+          "detourBrief": "Three slow knocks break the silence. The captain turns pale and puts out the candle nearest to him. On the step stands a dripping young sailor with a message, asking for a man with a scar on his cheek. The captain whispers to Jim to say he is not here, and Jim finds himself keeping a dangerous secret.",
+          "mustPreserve": [
+            "The captain is a gruff old seaman who guards a locked sea-chest.",
+            "The captain fears a seafaring man with one leg."
+          ]
+        },
+        {
+          "id": "p3",
+          "label": "Let Dr. Livesey ask the captain about his song",
+          "detourBrief": "Dr. Livesey asks politely where the captain learned that song. Surprised, the captain lets slip the name of a ship and an island that is on no map. He stops himself too late. The doctor and Jim look at each other, and by the end of the evening they have a mystery to solve together, beginning with a visit to the harbour.",
+          "mustPreserve": [
+            "Dr. Livesey is calm, clever and hard to frighten.",
+            "The captain is a gruff old seaman who guards a locked sea-chest."
+          ]
+        }
+      ],
+      "characterOptions": {
+        "jim": [
+          {
+            "id": "jim-1",
+            "label": "Offer the captain a drink of water and a friendly word",
+            "detourBrief": "My hands shake, but I carry a cup to the captain and tell him no one meant any harm. He stares at me, then laughs and pulls me close. He says I am the only one here worth trusting, and presses a small brass key into my palm. He tells me to hide it well. I do not yet know what it opens.",
+            "mustPreserve": [
+              "Jim is a brave, curious boy whose parents run the Admiral Benbow inn.",
+              "The captain is a gruff old seaman who guards a locked sea-chest."
+            ]
+          },
+          {
+            "id": "jim-2",
+            "label": "Slip outside to look for the one-legged sailor",
+            "detourBrief": "I creep out while the room is silent and climb the cliff path with a lantern. Far below, a small boat with no lights is coming into the cove. I hear a tapping on the stones that might be a crutch. I must choose whether to warn the captain, tell the doctor, or go closer and find out who has come.",
+            "mustPreserve": [
+              "Jim is a brave, curious boy whose parents run the Admiral Benbow inn.",
+              "The captain fears a seafaring man with one leg."
+            ]
+          }
+        ],
+        "livesey": [
+          {
+            "id": "livesey-1",
+            "label": "Keep talking calmly, as if nothing had happened",
+            "detourBrief": "Dr. Livesey finishes his sentence to old Taylor, then turns to the captain with a mild smile. His steadiness shames the old seaman into sitting down. The doctor notices a strange mark drawn on a scrap of paper by the captain's glass. He pockets a copy of it, and asks Jim to walk with him to his horse and tell him everything.",
+            "mustPreserve": [
+              "Dr. Livesey is calm, clever and hard to frighten.",
+              "The captain is a gruff old seaman who guards a locked sea-chest."
+            ]
+          },
+          {
+            "id": "livesey-2",
+            "label": "Study the captain closely for clues about his past",
+            "detourBrief": "Dr. Livesey looks him over the way he would a patient: the scar, the tarry pigtail, the way he watches the door. This is a man in fear, not only in a temper. The doctor quietly offers to help him. To everyone's surprise the captain asks to speak alone, and begins a tale about a lost ship and an old promise.",
+            "mustPreserve": [
+              "Dr. Livesey is calm, clever and hard to frighten.",
+              "The captain fears a seafaring man with one leg."
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}
