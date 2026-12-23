@@ -43,6 +43,35 @@ const MODE_BADGE: Record<LibraryMode, string> = {
   create: "bg-[#EDE4F6] text-plum",
 };
 
+/**
+ * Selects draw their own arrow: browsers place the native one flush against the edge, ignoring
+ * padding, so it looked squeezed out of the box.
+ */
+const SELECT =
+  "h-11 w-full cursor-pointer appearance-none rounded-xl border-2 border-line bg-card pr-10 pl-3 text-base focus-visible:border-teal focus-visible:outline-none";
+
+function SelectBox({ children }: { children: React.ReactNode }) {
+  return (
+    <div className="relative">
+      {children}
+      <svg
+        viewBox="0 0 12 12"
+        className="pointer-events-none absolute top-1/2 right-3.5 h-3 w-3 -translate-y-1/2 text-ink-soft"
+        aria-hidden="true"
+      >
+        <path
+          d="M2 4.5 6 8.5 10 4.5"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="1.8"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        />
+      </svg>
+    </div>
+  );
+}
+
 const FIELD =
   "h-11 w-full rounded-xl border-2 border-line bg-card px-3 text-base focus-visible:border-teal focus-visible:outline-none";
 
@@ -123,36 +152,40 @@ export function LibraryView() {
             <label htmlFor={ids.sort} className="font-semibold">
               Sort by
             </label>
-            <select
-              id={ids.sort}
-              value={query.sort}
-              onChange={(e) => set({ sort: e.target.value as LibrarySort })}
-              className={`${FIELD} font-normal`}
-            >
-              {Object.entries(SORT_LABELS).map(([v, l]) => (
-                <option key={v} value={v}>
-                  {l}
-                </option>
-              ))}
-            </select>
+            <SelectBox>
+              <select
+                id={ids.sort}
+                value={query.sort}
+                onChange={(e) => set({ sort: e.target.value as LibrarySort })}
+                className={SELECT}
+              >
+                {Object.entries(SORT_LABELS).map(([v, l]) => (
+                  <option key={v} value={v}>
+                    {l}
+                  </option>
+                ))}
+              </select>
+            </SelectBox>
           </div>
           <div className="flex flex-col gap-1">
             <label htmlFor={ids.book} className="font-semibold">
               Book
             </label>
-            <select
-              id={ids.book}
-              value={query.book}
-              onChange={(e) => set({ book: e.target.value })}
-              className={`${FIELD} font-normal`}
-            >
-              <option value="all">All books</option>
-              {booksInLibrary.map((b) => (
-                <option key={b.id} value={b.id}>
-                  {b.shortTitle}
-                </option>
-              ))}
-            </select>
+            <SelectBox>
+              <select
+                id={ids.book}
+                value={query.book}
+                onChange={(e) => set({ book: e.target.value })}
+                className={SELECT}
+              >
+                <option value="all">All books</option>
+                {booksInLibrary.map((b) => (
+                  <option key={b.id} value={b.id}>
+                    {b.shortTitle}
+                  </option>
+                ))}
+              </select>
+            </SelectBox>
           </div>
         </div>
 
@@ -404,7 +437,7 @@ function EntryCard({ entry: e }: { entry: LibraryEntry }) {
         </div>
       ) : (
         !renaming && (
-          <div className="mt-auto flex flex-wrap gap-2">
+          <div className="mt-auto flex justify-end">
             <Link
               href={e.href}
               aria-label={`${e.finished ? "Open" : "Resume"} ${e.title}`}
