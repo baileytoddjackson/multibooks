@@ -41,7 +41,13 @@ export function ContinueCard() {
       <h2 id="continue-heading" className="mb-4 font-display text-2xl font-semibold">
         Continue reading
       </h2>
-      <div className="flex flex-col overflow-hidden rounded-[var(--radius-card)] bg-card shadow-[var(--shadow-page)] ring-1 ring-line sm:flex-row">
+      {/* The whole card is the link, like the Create your own story card. */}
+      <Link
+        href={latest.href}
+        aria-label={`Jump back in to ${latest.title}`}
+        aria-describedby="continue-kind continue-details"
+        className="group flex flex-col overflow-hidden rounded-[var(--radius-card)] bg-card shadow-[var(--shadow-page)] ring-1 ring-line transition-transform hover:-translate-y-0.5 motion-reduce:hover:translate-y-0 sm:flex-row"
+      >
         <CoverArt
           id="continue-latest"
           from={book?.cover.from ?? "#6B4C9A"}
@@ -51,13 +57,13 @@ export function ContinueCard() {
         />
         <div className="flex flex-1 flex-col gap-2 p-5 sm:p-6">
           <h3 className="font-display text-2xl leading-tight font-semibold">{latest.title}</h3>
-          <p className="flex flex-wrap items-center gap-2 text-sm">
+          <p id="continue-kind" className="flex flex-wrap items-center gap-2 text-sm">
             <span className={`rounded-full px-2.5 py-0.5 font-semibold ${MODE_BADGE[latest.mode]}`}>
               {MODE_LABELS[latest.mode]}
             </span>
             <span className="text-ink-soft">{latest.source}</span>
           </p>
-          <p className="text-sm text-ink-soft">
+          <p id="continue-details" className="text-sm text-ink-soft">
             {progressLabel(latest)} · Updated {updatedLabel(latest.updatedAt)}
           </p>
           {latest.mode === "canon" && (
@@ -72,17 +78,13 @@ export function ContinueCard() {
               <span className="block h-full bg-teal" style={{ width: `${pct}%` }} />
             </span>
           )}
-          <div className="mt-auto flex flex-wrap items-center gap-x-5 gap-y-2 pt-3">
-            <Link
-              href={latest.href}
-              aria-label={`Jump back in to ${latest.title}`}
-              className="inline-flex min-h-12 items-center rounded-full bg-teal px-6 font-semibold text-white hover:bg-teal-strong"
-            >
+          <div className="mt-auto flex justify-end pt-3">
+            <span className="text-base font-semibold text-teal-strong" aria-hidden="true">
               Jump back in →
-            </Link>
+            </span>
           </div>
         </div>
-      </div>
+      </Link>
     </section>
   );
 }

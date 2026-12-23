@@ -158,8 +158,12 @@ test("the home page offers the most recent item to jump back into", async ({
   await expect(card).toContainText("The Café Under the Hill");
   await expect(card).toContainText("2 pages so far · Updated Today");
   await expect(card).not.toContainText("Ahab's Second Chance");
-  // Just the one item and a way back in; everything else is in My library.
+  // The whole card is one link back in (everything else is in My library): clicking anywhere
+  // on it, even the title, resumes the story.
   await expect(card.getByRole("link")).toHaveCount(1);
-  await card.getByRole("link", { name: /Jump back in/ }).click();
+  await expect(card.getByRole("link")).toHaveAccessibleName(
+    "Jump back in to The Café Under the Hill",
+  );
+  await card.getByText("The Café Under the Hill").click();
   await expect(page).toHaveURL(/\/story\/11111111-aaaa-4aaa-8aaa-000000000001$/);
 });
