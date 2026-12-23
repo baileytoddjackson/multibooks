@@ -35,6 +35,13 @@ test("dashboard", async ({ page }) => {
   await expectAccessible(page, "dashboard");
 });
 
+test("all books page and the open Account menu", async ({ page }) => {
+  await page.goto("/books");
+  await expectAccessible(page, "all books");
+  await page.getByRole("button", { name: "Account" }).click();
+  await expectAccessible(page, "account menu open");
+});
+
 test("book page", async ({ page }) => {
   await page.goto("/book/odyssey");
   await expectAccessible(page, "book page");

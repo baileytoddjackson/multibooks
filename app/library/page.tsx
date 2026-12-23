@@ -2,9 +2,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
 import { LibraryView } from "@/components/library/LibraryView";
-import { AccountMenu } from "@/components/ui/AccountMenu";
-import { Logo } from "@/components/ui/Logo";
 import { SiteFooter } from "@/components/ui/SiteFooter";
+import { SiteHeader } from "@/components/ui/SiteHeader";
 
 export const metadata: Metadata = { title: "My library" };
 
@@ -12,12 +11,7 @@ export const metadata: Metadata = { title: "My library" };
 export default function LibraryPage() {
   return (
     <>
-      <header className="px-4 pt-6 sm:px-8">
-        <div className="mx-auto flex max-w-5xl items-center justify-between gap-4">
-          <Logo />
-          <AccountMenu />
-        </div>
-      </header>
+      <SiteHeader width="max-w-5xl" />
 
       <main id="main" className="px-4 pt-8 pb-12 sm:px-8">
         <div className="mx-auto max-w-5xl">

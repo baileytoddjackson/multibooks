@@ -20,8 +20,7 @@ test("pages turn, progress saves, and reading resumes", async ({ page }) => {
   await page.goto("/");
   await expect(page.getByRole("heading", { name: "Continue reading" })).toBeVisible();
   await page
-    .getByRole("link", { name: /Alice in Wonderland/ })
-    .first()
+    .getByRole("link", { name: /Jump back in to Alice's Adventures in Wonderland/ })
     .click();
   await expect(page.getByText("Page 2 of 3")).toBeVisible();
 });

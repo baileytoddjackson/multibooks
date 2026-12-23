@@ -1,6 +1,6 @@
 import { expect, test } from "./fixtures";
 
-test("stepper → story: genre, Surprise Me, skip details, play, undo, My Stories", async ({
+test("stepper → story: genre, Surprise Me, skip details, play, undo, continue reading", async ({
   page,
 }) => {
   await page.goto("/");
@@ -56,9 +56,9 @@ test("stepper → story: genre, Surprise Me, skip details, play, undo, My Storie
   await page.getByRole("button", { name: "Save" }).click();
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Mia and the Bell");
 
-  // It shows up in My Stories.
+  // It's the most recent thing, so the home page offers to continue it.
   await page.goto("/");
-  await expect(page.getByRole("heading", { name: "My Stories" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Continue reading" })).toBeVisible();
   await expect(page.getByRole("link", { name: /Mia and the Bell/ })).toBeVisible();
 });
 

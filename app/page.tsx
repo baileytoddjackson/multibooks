@@ -1,28 +1,17 @@
 import Link from "next/link";
 import { BookCard, CreateCard } from "@/components/dashboard/BookCard";
-import { SavedRows } from "@/components/dashboard/SavedRows";
-import { AccountMenu } from "@/components/ui/AccountMenu";
-import { Logo } from "@/components/ui/Logo";
+import { ContinueCard } from "@/components/dashboard/ContinueCard";
 import { SiteFooter } from "@/components/ui/SiteFooter";
+import { SiteHeader } from "@/components/ui/SiteHeader";
 import { BOOKS } from "@/lib/content/books";
+
+/** How many books "Start a new story" shows; the rest are on /books. */
+const FEATURED = 4;
 
 export default function Dashboard() {
   return (
     <>
-      <header className="px-4 pt-6 sm:px-8">
-        <div className="mx-auto flex max-w-6xl items-center justify-between gap-4">
-          <Logo />
-          <div className="flex items-center gap-2">
-            <Link
-              href="/library"
-              className="inline-flex min-h-11 items-center rounded-full px-4 font-semibold hover:bg-paper-deep"
-            >
-              My library
-            </Link>
-            <AccountMenu />
-          </div>
-        </div>
-      </header>
+      <SiteHeader />
 
       <main id="main" className="px-4 pt-8 pb-12 sm:px-8">
         <div className="mx-auto max-w-6xl">
@@ -36,22 +25,31 @@ export default function Dashboard() {
             </p>
           </section>
 
-          <SavedRows />
+          <ContinueCard />
 
-          <section aria-labelledby="library-heading">
-            <h2 id="library-heading" className="mb-4 font-display text-2xl font-semibold">
-              The library
-            </h2>
+          <section aria-labelledby="start-heading" className="mb-12">
+            <div className="mb-4 flex flex-wrap items-baseline justify-between gap-2">
+              <h2 id="start-heading" className="font-display text-2xl font-semibold">
+                Start a new story
+              </h2>
+              <Link
+                href="/books"
+                className="min-h-11 content-center font-semibold text-teal-strong underline-offset-4 hover:underline"
+              >
+                View all<span className="sr-only"> books</span> →
+              </Link>
+            </div>
             <ul className="grid grid-cols-1 gap-6 sm:grid-cols-2 xl:grid-cols-4">
-              {BOOKS.map((book) => (
+              {BOOKS.slice(0, FEATURED).map((book) => (
                 <li key={book.id} className="flex">
                   <BookCard book={book} />
                 </li>
               ))}
-              <li className="flex">
-                <CreateCard />
-              </li>
             </ul>
+          </section>
+
+          <section aria-label="Create your own story">
+            <CreateCard />
           </section>
         </div>
       </main>

@@ -44,9 +44,9 @@ test("an invite link fills in the access code and signs the new reader in", asyn
   await page.getByRole("button", { name: "Create account" }).click();
   await expect(page).toHaveURL(/\/$/);
   await expect(page.getByRole("heading", { level: 1 })).toContainText("Pick a book");
-  // Shown in the header from tablet width up; always in the page.
-  await expect(page.getByText(email)).toBeAttached();
-
+  // The Account menu shows who's signed in and signs out.
+  await page.getByRole("button", { name: "Account" }).click();
+  await expect(page.getByText(email)).toBeVisible();
   await page.getByRole("button", { name: "Sign out" }).click();
   await expect(page).toHaveURL(/\/login$/);
   await page.goto("/");

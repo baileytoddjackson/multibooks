@@ -12,7 +12,13 @@ test("the library lists everything, newest first, with clear details", async ({
 }) => {
   await seedLibrary(context.request, baseURL!);
   await page.goto("/");
-  await page.getByRole("link", { name: "My library", exact: true }).click();
+  // In the header on wider screens; inside the Account menu on phones.
+  const headerLink = page.getByRole("navigation").getByRole("link", { name: "My library" });
+  if (!(await headerLink.isVisible())) await page.getByRole("button", { name: "Account" }).click();
+  await page
+    .getByRole("link", { name: "My library", exact: true })
+    .filter({ visible: true })
+    .click();
   await expect(page).toHaveURL(/\/library$/);
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("My library");
   await expect(page.getByText("5 items")).toBeVisible();
@@ -121,16 +127,19 @@ test("an empty library points the reader to books and Create Your Own", async ({
   await expect(page.getByRole("link", { name: "Create a story" })).toBeVisible();
 });
 
-test("the home page shows recent items with a link to the full library", async ({
+test("the home page offers the most recent item and links to the full library", async ({
   page,
   context,
   baseURL,
 }) => {
   await seedLibrary(context.request, baseURL!);
   await page.goto("/");
-  const stories = page.getByRole("region", { name: "My Stories" });
-  await expect(stories.getByRole("link", { name: /Café Under the Hill/ })).toBeVisible();
-  await page.getByRole("link", { name: "See all in My library" }).first().click();
-  await expect(page).toHaveURL(/\/library\?mode=canon$/);
-  await expectTitles(page, ["The Odyssey", "Alice's Adventures in Wonderland"]);
+  const card = page.getByRole("region", { name: "Continue reading" });
+  // Only the single most recent item, across books and stories.
+  await expect(card).toContainText("The Café Under the Hill");
+  await expect(card).toContainText("2 pages so far · Updated Today");
+  await expect(card).not.toContainText("Ahab's Second Chance");
+  await card.getByRole("link", { name: "See all in My library" }).click();
+  await expect(page).toHaveURL(/\/library$/);
+  await expect(page.getByText("5 items")).toBeVisible();
 });

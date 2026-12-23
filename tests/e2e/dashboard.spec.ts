@@ -50,3 +50,46 @@ test("session code can be saved without any personal info", async ({ page }) => 
   await page.getByRole("button", { name: "Save" }).click();
   await expect(page.getByRole("button", { name: "Group code: LIB-OCT20" })).toBeVisible();
 });
+
+test("start a new story: four books, a link to all books, and Create your own", async ({
+  page,
+}) => {
+  await page.goto("/");
+  const start = page.getByRole("region", { name: "Start a new story" });
+  await expect(start.getByRole("listitem")).toHaveCount(4);
+  await expect(page.getByTestId("create-card")).toContainText("Create your own story");
+
+  await start.getByRole("link", { name: "View all books" }).click();
+  await expect(page).toHaveURL(/\/books$/);
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("All books");
+  for (const id of ["alice", "odyssey", "moby-dick", "sherlock"]) {
+    await expect(page.getByTestId(`book-row-${id}`)).toBeVisible();
+  }
+  await page.getByTestId("book-row-sherlock").click();
+  await expect(page).toHaveURL(/\/book\/sherlock$/);
+});
+
+test("the Account menu opens, shows the email, and closes with Escape", async ({
+  page,
+  account,
+}) => {
+  await page.goto("/");
+  const button = page.getByRole("button", { name: "Account" });
+  await expect(button).toHaveAttribute("aria-expanded", "false");
+  await expect(page.getByText(account.email)).toHaveCount(0);
+
+  await button.click();
+  await expect(button).toHaveAttribute("aria-expanded", "true");
+  await expect(page.getByText(account.email)).toBeVisible();
+  await expect(page.getByRole("button", { name: "Sign out" })).toBeVisible();
+
+  await page.keyboard.press("Escape");
+  await expect(page.getByText(account.email)).toHaveCount(0);
+  await expect(button).toBeFocused();
+
+  // A click elsewhere closes it too.
+  await button.click();
+  // (the left edge: on a phone the open menu covers the middle of the page)
+  await page.locator("main").click({ position: { x: 4, y: 4 } });
+  await expect(page.getByRole("button", { name: "Sign out" })).toHaveCount(0);
+});

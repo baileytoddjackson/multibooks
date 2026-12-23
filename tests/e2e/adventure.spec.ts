@@ -90,10 +90,10 @@ test("adventures are saved and resume where they left off", async ({ page }) => 
   const url = page.url();
 
   await page.goto("/");
-  const card = page.getByRole("link", { name: /Alice in Wonderland: A New Path/ });
-  await expect(card).toBeVisible();
-  await expect(card).toContainText("Adventure · Alice in Wonderland");
-  await card.click();
+  const card = page.getByRole("region", { name: "Continue reading" });
+  await expect(card).toContainText("Alice in Wonderland: A New Path");
+  await expect(card).toContainText("Adventure");
+  await card.getByRole("link", { name: /Jump back in/ }).click();
   await expect(page).toHaveURL(url);
   await expect(page.getByText("The book never went this way")).toBeVisible();
 });

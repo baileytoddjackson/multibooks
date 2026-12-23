@@ -46,11 +46,12 @@ export function BookCard({ book }: { book: BookMeta }) {
   );
 }
 
+/** A wide card that starts a Create Your Own story. */
 export function CreateCard() {
   return (
     <Link
       href="/create"
-      className="group flex flex-col overflow-hidden rounded-[var(--radius-card)] bg-card shadow-[var(--shadow-page)] ring-1 ring-line transition-transform hover:-translate-y-0.5 motion-reduce:hover:translate-y-0"
+      className="group flex flex-col overflow-hidden rounded-[var(--radius-card)] bg-card shadow-[var(--shadow-page)] ring-1 ring-line transition-transform hover:-translate-y-0.5 motion-reduce:hover:translate-y-0 sm:flex-row"
       data-testid="create-card"
     >
       <CoverArt
@@ -58,15 +59,20 @@ export function CreateCard() {
         from="#6B4C9A"
         to="#E0563F"
         motif="quill"
-        className="aspect-[2/1] w-full sm:aspect-[3/2]"
+        className="aspect-[5/2] w-full sm:aspect-auto sm:w-64 sm:shrink-0"
       />
-      <div className="flex flex-1 flex-col gap-2 p-5">
-        <h3 className="font-display text-xl leading-tight font-semibold">Create Your Own</h3>
-        <p className="text-sm text-ink-soft">Written by you (and a little story magic)</p>
-        <p className="text-base">Pick a world, make the choices, and see where your story goes.</p>
-        <div className="mt-auto flex flex-wrap gap-2 pt-2 text-sm font-semibold">
+      <div className="flex flex-1 flex-col gap-2 p-5 sm:p-6">
+        <h2 className="font-display text-2xl leading-tight font-semibold">Create your own story</h2>
+        <p className="text-base">
+          Pick a world, make the choices, and see where your story goes. Written by you, with a
+          little story magic.
+        </p>
+        <div className="mt-auto flex flex-wrap items-center gap-2 pt-2 text-sm font-semibold">
           <span className="rounded-full bg-[#FBE3DD] px-3 py-1 text-[#A33522]">New story</span>
           <span className="rounded-full bg-paper-deep px-3 py-1 text-ink-soft">Any length</span>
+          <span className="ml-auto hidden text-base text-plum sm:inline" aria-hidden="true">
+            Start creating →
+          </span>
         </div>
       </div>
     </Link>
