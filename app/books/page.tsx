@@ -38,10 +38,8 @@ export default function AllBooksPage() {
                   data-testid={`book-row-${book.id}`}
                 >
                   <CoverArt
-                    id={`all-${book.id}`}
-                    from={book.cover.from}
-                    to={book.cover.to}
-                    motif={book.cover.motif}
+                    art={book.id}
+                    sizes="(min-width: 640px) 18rem, 100vw"
                     className="aspect-[5/2] w-full sm:aspect-auto sm:w-48 sm:shrink-0"
                   />
                   <div className="flex flex-1 flex-col gap-1.5 p-5">

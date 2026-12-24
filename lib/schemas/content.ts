@@ -12,8 +12,6 @@ export const BookIdSchema = z.enum([
 ]);
 export type BookId = z.infer<typeof BookIdSchema>;
 
-const HexColor = z.string().regex(/^#[0-9A-Fa-f]{6}$/);
-
 export const BookMetaSchema = z.object({
   id: BookIdSchema,
   title: z.string(),
@@ -25,11 +23,6 @@ export const BookMetaSchema = z.object({
   length: z.enum(["short", "medium", "long"]),
   /** Estimated reading time for the full canon text at ~150 wpm. */
   estMinutes: z.number().int().positive(),
-  cover: z.object({
-    from: HexColor,
-    to: HexColor,
-    motif: z.enum(["watch", "sail", "whale", "magnifier", "map", "road"]),
-  }),
 });
 export type BookMeta = z.infer<typeof BookMetaSchema>;
 

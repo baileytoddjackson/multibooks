@@ -98,13 +98,16 @@ All of these accept `--book alice|odyssey|moby-dick|sherlock|treasure-island|wiz
    format in `scripts/clean-and-chunk.ts`.
 2. Create `content/books/<id>/meta.json` and `characters.json`, register the meta in
    `lib/content/books.ts`, and add the id to `BookIdSchema` in `lib/schemas/content.ts`.
-3. Add the book's world to `content/worlds.json` for Create Your Own (a unit test fails without it).
-4. Run `content:fetch`, `content:chunk`, `content:summaries`, `content:maps` and
+3. Add a 3:2 cover (1200×800 WebP) to `assets/covers/` and list it in
+   `components/dashboard/CoverArt.tsx` (type checking fails without it). It gets cropped to a square
+   in small sizes, so keep the subject in the middle.
+4. Add the book's world to `content/worlds.json` for Create Your Own (a unit test fails without it).
+5. Run `content:fetch`, `content:chunk`, `content:summaries`, `content:maps` and
    `content:validate` with `--book <id>`. (`content:fetch` falls back to Gutenberg's official
    PGLAF mirror if the main site is down.)
-5. Until summaries and the adventure map come from the model (not placeholders), the book reads
+6. Until summaries and the adventure map come from the model (not placeholders), the book reads
    as written and its Adventure Mode shows "Coming soon".
-6. Read the generated entry choice before committing. It must come after 800-4,000 words of the
+7. Read the generated entry choice before committing. It must come after 800-4,000 words of the
    opening chapter (`content:validate` checks this), and its options should start a new story,
    not lead back to the original. Edit labels that don't suit the age group.
 
@@ -171,7 +174,7 @@ A 3-step stepper (genre or world → setting → optional details) starts a full
   cameo from its characters, but never a retelling. Worlds are hand-written in
   `content/worlds.json` (name, how the world works, and starting places), one per book. The
   prompts add the book's synopsis and cast (`lib/prompts/startingPoint.ts`). In My library, these
-  stories show the book's cover and turn up when filtering by that book.
+  stories turn up when filtering by that book, but keep the picture for stories the reader created.
 
 - **Surprise Me is free.** It picks from `content/surprise-settings.json`: 8 genres × 52
   hand-written, kid-safe settings, or from the world's own places in `content/worlds.json`. Edit

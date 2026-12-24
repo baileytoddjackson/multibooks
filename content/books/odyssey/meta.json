@@ -7,10 +7,5 @@
   "hook": "A hero lost at sea for ten years, and every island hides a new danger.",
   "difficulty": "medium",
   "length": "medium",
-  "estMinutes": 786,
-  "cover": {
-    "from": "#1B7F7F",
-    "to": "#6B4C9A",
-    "motif": "sail"
-  }
+  "estMinutes": 786
 }

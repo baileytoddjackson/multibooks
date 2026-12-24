@@ -6,7 +6,7 @@ import { useCallback, useEffect, useId, useRef, useState } from "react";
 import { CoverArt } from "@/components/dashboard/CoverArt";
 import { useDismiss } from "@/components/ui/useDismiss";
 import { getStore, notifyStoreChanged, useStoreStatus, useStoreVersion } from "@/lib/client-store";
-import { BOOKS, getBook } from "@/lib/content/books";
+import { BOOKS } from "@/lib/content/books";
 import { renameStory } from "@/lib/cyo/story";
 import {
   applyQuery,
@@ -14,6 +14,7 @@ import {
   isFiltered,
   libraryEntries,
   MODE_LABELS,
+  entryArt,
   parseQuery,
   progressLabel,
   queryParams,
@@ -257,7 +258,6 @@ function EntryCard({ entry: e }: { entry: LibraryEntry }) {
   const titleId = useId();
   const menuId = useId();
   const removeWord = e.mode === "canon" ? "Remove" : "Delete";
-  const book = e.bookId ? getBook(e.bookId) : undefined;
 
   useEffect(() => {
     if (confirming) confirmRef.current?.focus();
@@ -333,13 +333,7 @@ function EntryCard({ entry: e }: { entry: LibraryEntry }) {
         </div>
       )}
       <div className="flex items-start gap-4">
-        <CoverArt
-          id={`lib-${e.key.replace(/[^a-z0-9-]/gi, "")}`}
-          from={book?.cover.from ?? "#6B4C9A"}
-          to={book?.cover.to ?? "#C2412D"}
-          motif={book?.cover.motif ?? "quill"}
-          className="h-20 w-20 shrink-0 rounded-xl"
-        />
+        <CoverArt art={entryArt(e)} sizes="8rem" className="h-20 w-20 shrink-0 rounded-xl" />
         <div className="flex min-w-0 flex-1 flex-col gap-1 pr-10">
           {renaming ? (
             <form

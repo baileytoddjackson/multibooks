@@ -6,7 +6,6 @@ import { useEffect, useId, useRef, useState } from "react";
 import { track } from "@/lib/analytics/track";
 import { getStore, notifyStoreChanged } from "@/lib/client-store";
 import { CoverArt } from "@/components/dashboard/CoverArt";
-import { getBook } from "@/lib/content/books";
 import { DETAILS_MAX, GENRES, SETTING_MAX } from "@/lib/cyo/genres";
 import { surpriseSetting, type StoryStart } from "@/lib/cyo/start";
 import { createStory, type OpeningResult } from "@/lib/cyo/story";
@@ -343,26 +342,23 @@ export function Stepper() {
                       }
                     />
                   ))
-                : WORLDS.map((w) => {
-                    const cover = getBook(w.id)!.cover;
-                    return (
-                      <StartOption
-                        key={w.id}
-                        value={w.id}
-                        checked={picked?.world === w.id}
-                        onPick={() => pickStart({ world: w.id })}
-                        label={w.name}
-                        blurb={w.blurb}
-                        art={
-                          <CoverArt
-                            id={`world-${w.id}`}
-                            {...cover}
-                            className="h-14 w-14 shrink-0 rounded-xl"
-                          />
-                        }
-                      />
-                    );
-                  })}
+                : WORLDS.map((w) => (
+                    <StartOption
+                      key={w.id}
+                      value={w.id}
+                      checked={picked?.world === w.id}
+                      onPick={() => pickStart({ world: w.id })}
+                      label={w.name}
+                      blurb={w.blurb}
+                      art={
+                        <CoverArt
+                          art={w.id}
+                          sizes="6rem"
+                          className="h-14 w-14 shrink-0 rounded-xl"
+                        />
+                      }
+                    />
+                  ))}
             </div>
           </fieldset>
         )}

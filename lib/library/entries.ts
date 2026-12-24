@@ -88,6 +88,14 @@ export function libraryEntries(books: BookProgress[], stories: Story[]): Library
   return [...canon, ...told];
 }
 
+/**
+ * The picture for an entry. Stories the reader created always get their own picture, even in a
+ * book's world, so they never look like the book itself or like the "Create your own story" card.
+ */
+export function entryArt(e: Pick<LibraryEntry, "mode" | "bookId">): BookId | "my-story" {
+  return e.mode === "create" || !e.bookId ? "my-story" : e.bookId;
+}
+
 /* ── Search, sort and filter ────────────────────────────────────────────────────────────── */
 
 export type LibrarySort = "recent" | "title" | "book";

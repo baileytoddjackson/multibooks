@@ -2,8 +2,8 @@
 
 import Link from "next/link";
 import { getStore, useStoreStatus, useStoreVersion } from "@/lib/client-store";
-import { getBook } from "@/lib/content/books";
 import {
+  entryArt,
   libraryEntries,
   MODE_LABELS,
   progressLabel,
@@ -33,7 +33,6 @@ export function ContinueCard() {
     (a, b) => b.updatedAt - a.updatedAt,
   );
   if (!latest) return null;
-  const book = latest.bookId ? getBook(latest.bookId) : undefined;
   const pct = Math.round((latest.fraction ?? 0) * 100);
 
   return (
@@ -49,10 +48,8 @@ export function ContinueCard() {
         className="group flex flex-col overflow-hidden rounded-[var(--radius-card)] bg-card shadow-[var(--shadow-page)] ring-1 ring-line transition-transform hover:-translate-y-0.5 motion-reduce:hover:translate-y-0 sm:flex-row"
       >
         <CoverArt
-          id="continue-latest"
-          from={book?.cover.from ?? "#6B4C9A"}
-          to={book?.cover.to ?? "#C2412D"}
-          motif={book?.cover.motif ?? "quill"}
+          art={entryArt(latest)}
+          sizes="(min-width: 640px) 16rem, 100vw"
           className="aspect-[5/2] w-full sm:aspect-auto sm:w-64 sm:shrink-0"
         />
         <div className="flex flex-1 flex-col gap-2 p-5 sm:p-6">

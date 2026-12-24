@@ -3,6 +3,7 @@ import type { AdventureStory, BookProgress, CyoStory } from "@/lib/client-store/
 import {
   applyQuery,
   DEFAULT_QUERY,
+  entryArt,
   isFiltered,
   libraryEntries,
   parseQuery,
@@ -139,6 +140,15 @@ describe("stories set in a book's world", () => {
     expect(find({ q: "alice clock" })).toEqual(["The Quiet Clock"]);
     expect(find({ q: "wonderland clock" })).toEqual(["The Quiet Clock"]);
     expect(find({ sort: "book" })[0]).toBe("The Quiet Clock");
+  });
+});
+
+describe("library pictures", () => {
+  it("shows a book's cover for books and adventures, and its own picture for created stories", () => {
+    expect(entryArt({ mode: "canon", bookId: "alice" })).toBe("alice");
+    expect(entryArt({ mode: "adventure", bookId: "odyssey" })).toBe("odyssey");
+    expect(entryArt({ mode: "create", bookId: undefined })).toBe("my-story");
+    expect(entryArt({ mode: "create", bookId: "alice" })).toBe("my-story");
   });
 });
 
