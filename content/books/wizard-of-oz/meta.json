@@ -6,10 +6,5 @@
   "hook": "A cyclone drops Dorothy in a magic land, and the only way home is down a yellow brick road.",
   "difficulty": "easy",
   "length": "short",
-  "estMinutes": 262,
-  "cover": {
-    "from": "#1E7A4C",
-    "to": "#E3B23C",
-    "motif": "road"
-  }
+  "estMinutes": 262
 }

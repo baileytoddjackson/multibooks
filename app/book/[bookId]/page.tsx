@@ -51,11 +51,9 @@ async function BookDetails({ params }: { params: PageProps<"/book/[bookId]">["pa
   return (
     <div className="mx-auto grid max-w-4xl gap-8 md:grid-cols-[2fr_3fr] md:items-start">
       <CoverArt
-        id={`hero-${book.id}`}
-        from={book.cover.from}
-        to={book.cover.to}
-        motif={book.cover.motif}
-        className="aspect-[3/2] w-full rounded-[var(--radius-card)] shadow-[var(--shadow-page)] md:aspect-[3/4]"
+        art={book.id}
+        sizes="(min-width: 768px) 36rem, 100vw"
+        className="aspect-[3/2] w-full rounded-[var(--radius-card)] shadow-[var(--shadow-page)] md:aspect-square"
       />
 
       <div>

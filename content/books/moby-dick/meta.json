@@ -6,10 +6,5 @@
   "hook": "One captain. One white whale. One very long chase across the sea.",
   "difficulty": "hard",
   "length": "long",
-  "estMinutes": 1413,
-  "cover": {
-    "from": "#1F2A44",
-    "to": "#1B7F7F",
-    "motif": "whale"
-  }
+  "estMinutes": 1413
 }

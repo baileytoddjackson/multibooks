@@ -6,10 +6,5 @@
   "hook": "A dead pirate's map, a ship bound for buried gold, and a crew you can't trust.",
   "difficulty": "medium",
   "length": "medium",
-  "estMinutes": 457,
-  "cover": {
-    "from": "#8A3B2A",
-    "to": "#D99A3C",
-    "motif": "map"
-  }
+  "estMinutes": 457
 }

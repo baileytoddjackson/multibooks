@@ -20,10 +20,8 @@ export function BookCard({ book }: { book: BookMeta }) {
       data-testid={`book-card-${book.id}`}
     >
       <CoverArt
-        id={book.id}
-        from={book.cover.from}
-        to={book.cover.to}
-        motif={book.cover.motif}
+        art={book.id}
+        sizes="(min-width: 1280px) 17rem, (min-width: 640px) 50vw, 100vw"
         className="aspect-[2/1] w-full sm:aspect-[3/2]"
       />
       <div className="flex flex-1 flex-col gap-2 p-5">
@@ -55,10 +53,8 @@ export function CreateCard() {
       data-testid="create-card"
     >
       <CoverArt
-        id="create"
-        from="#6B4C9A"
-        to="#E0563F"
-        motif="quill"
+        art="new-story"
+        sizes="(min-width: 640px) 16rem, 100vw"
         className="aspect-[5/2] w-full sm:aspect-auto sm:w-64 sm:shrink-0"
       />
       <div className="flex flex-1 flex-col gap-2 p-5 sm:p-6">
