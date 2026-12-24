@@ -16,7 +16,7 @@ export default function Dashboard() {
 
       <main id="main" className="px-4 pt-8 pb-12 sm:px-8">
         <div className="mx-auto max-w-6xl">
-          <section className="mb-10 max-w-2xl">
+          <section className="mb-10">
             <h1 className="font-display text-4xl leading-tight font-semibold sm:text-5xl">
               Pick a book. <span className="text-coral-strong">Choose your path.</span>
             </h1>

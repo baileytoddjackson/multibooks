@@ -11,6 +11,20 @@ test("dashboard shows the four books and Create Your Own", async ({ page }) => {
   await expect(page.getByRole("heading", { name: "Continue reading" })).toHaveCount(0);
 });
 
+test("the headline and intro each fit on one line on desktop", async ({ page, viewport }) => {
+  test.skip(!viewport || viewport.width < 1024, "desktop only: they wrap on smaller screens");
+  await page.goto("/");
+  await page.evaluate(() => document.fonts.ready);
+  const heading = page.getByRole("heading", { level: 1 });
+  const intro = page.getByText("Read a classic just as the author wrote it");
+  for (const text of [heading, intro]) {
+    const lines = await text.evaluate((el) =>
+      Math.round(el.clientHeight / parseFloat(getComputedStyle(el).lineHeight)),
+    );
+    expect(lines).toBe(1);
+  }
+});
+
 test("saved progress appears in Continue reading", async ({ page, context, baseURL }) => {
   // Progress is saved to the account, so seed it through the API.
   const res = await context.request.put(`${baseURL}/api/me/books/odyssey`, {
