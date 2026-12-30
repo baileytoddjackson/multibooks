@@ -191,6 +191,13 @@ A 3-step stepper (genre or world → setting → optional details) starts a full
 - **Length.** `CYO_SOFT_TURN_CAP` offers "Ready to write the ending?" and `CYO_HARD_TURN_CAP`
   forces the ending. Stories are saved to the reader's account under My Stories.
 
+## Telling readers about AI
+
+Readers are told that AI writes the generated pages before they start (home page card, book page,
+the first choice, and every step of Create Your Own) and while they read (a "Written by AI" label
+where the generated text begins, and a note at the end of the latest page). Keep these in step with
+the terms (`app/terms/page.tsx`).
+
 ## Cost controls and limits
 
 Every new generation goes through `guardGeneration` (`lib/budget/budget.ts`). Reading as written

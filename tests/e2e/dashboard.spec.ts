@@ -51,6 +51,8 @@ test("choosing a book offers both reading modes", async ({ page }) => {
     "href",
     "/read/wizard-of-oz?mode=canon",
   );
+  await expect(page.getByTestId("mode-adventure")).toContainText("written by AI");
+  await expect(page.getByTestId("mode-canon")).not.toContainText("AI");
   await expect(page.getByTestId("mode-adventure")).toHaveAttribute(
     "href",
     "/read/wizard-of-oz?mode=adventure",
@@ -73,6 +75,7 @@ test("start a new story: four books, a link to all books, and Create your own", 
   const start = page.getByRole("region", { name: "Start a new story" });
   await expect(start.getByRole("listitem")).toHaveCount(4);
   await expect(page.getByTestId("create-card")).toContainText("Create your own story");
+  await expect(page.getByTestId("create-card")).toContainText("AI writes the pages");
 
   await start.getByRole("link", { name: "View all books" }).click();
   await expect(page).toHaveURL(/\/books$/);

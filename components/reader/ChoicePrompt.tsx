@@ -57,8 +57,8 @@ export function ChoicePrompt({
       </ul>
       <p id={noteId} className="text-sm text-[var(--reader-muted)]">
         {inBookStory
-          ? "From here you live the book's own story as your character. Your choices shape each scene, and it's told in new words, so it won't go back to the original text."
-          : "From here the story is yours: it follows the book loosely, but it won't go back to the original text."}
+          ? "From here you live the book's own story as your character. Your choices shape each scene, and AI tells it in new words, so it won't go back to the original text."
+          : "From here the story is yours, and AI writes each page. It follows the book loosely, but it won't go back to the original text."}
       </p>
       <button
         type="button"

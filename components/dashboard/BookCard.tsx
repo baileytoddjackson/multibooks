@@ -60,8 +60,8 @@ export function CreateCard() {
       <div className="flex flex-1 flex-col gap-2 p-5 sm:p-6">
         <h2 className="font-display text-2xl leading-tight font-semibold">Create your own story</h2>
         <p className="text-base">
-          Pick a world, make the choices, and see where your story goes. Written by you, with a
-          little story magic.
+          Pick a world, make the choices, and see where your story goes. The ideas are yours, and AI
+          writes the pages.
         </p>
         <div className="mt-auto flex flex-wrap items-center gap-2 pt-2 text-sm font-semibold">
           <span className="rounded-full bg-[#FBE3DD] px-3 py-1 text-[#A33522]">New story</span>

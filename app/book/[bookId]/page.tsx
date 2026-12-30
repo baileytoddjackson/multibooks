@@ -97,6 +97,9 @@ async function BookDetails({ params }: { params: PageProps<"/book/[bookId]">["pa
                   Start with the real opening, then jump in: live the book&apos;s story as one of
                   its characters, or direct a new adventure shaped by every choice you make.
                 </span>
+                <span className="mt-1 text-sm font-semibold">
+                  After your first choice, the pages are written by AI, not by {book.author}.
+                </span>
               </TrackedLink>
             ) : (
               <div
