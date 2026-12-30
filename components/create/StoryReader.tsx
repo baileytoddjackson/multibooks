@@ -298,7 +298,7 @@ export function StoryReader({
         <article className="paper-grain mx-auto max-w-[48rem] rounded-[var(--radius-card)] bg-[var(--reader-page)] px-5 py-8 shadow-[var(--shadow-page)] ring-1 ring-[var(--reader-line)] sm:px-14 sm:py-14">
           <header className="mb-8 text-center">
             <p className="text-xs font-semibold tracking-[0.2em] text-[var(--reader-accent)] uppercase">
-              {adventure ? `✦ An adventure from ${book?.title ?? "a classic"}` : "✦ A story by you"}
+              {adventure ? `✦ An adventure from ${book?.title ?? "a classic"}` : "✦ Your story"}
             </p>
             {editingTitle ? (
               <form
@@ -354,6 +354,12 @@ export function StoryReader({
                 <Passage paragraphs={adventure.branch.lead} />
               </div>
             ) : null}
+            <p
+              className="my-6 text-center font-sans text-xs font-semibold tracking-[0.2em] text-[var(--reader-muted)] uppercase"
+              data-testid="ai-label"
+            >
+              Written by AI
+            </p>
             {story.segments.map((seg, i) => (
               <div
                 key={i}
@@ -379,7 +385,7 @@ export function StoryReader({
                 )}
                 {live.text ? <Paragraphs text={live.text} /> : null}
                 <p role="status" className="mt-4 font-sans text-sm text-[var(--reader-muted)]">
-                  ✦ {live.note ?? "The story is being written…"}
+                  ✦ {live.note ?? "AI is writing the next page…"}
                 </p>
               </div>
             )}
@@ -533,6 +539,17 @@ export function StoryReader({
                 </button>
               </div>
             )}
+
+            {/* Repeated here because a saved story opens at its latest page, past the label above. */}
+            <p
+              className="mt-6 text-center text-sm text-[var(--reader-muted)]"
+              data-testid="ai-notice"
+            >
+              {adventure
+                ? `AI wrote every page after your first choice. ${book?.author ?? "The book's author"} didn't write them.`
+                : "AI wrote this story from your ideas and choices."}{" "}
+              AI can make mistakes.
+            </p>
           </div>
         </article>
       </main>

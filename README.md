@@ -18,8 +18,8 @@ Requires Node 20.9+.
 
 ## Accounts and invites
 
-Every page needs a signed-in account. Accounts are email + password, and creating one needs the
-shared access code.
+Every page except the terms (`/terms`) needs a signed-in account. Accounts are email + password,
+and creating one needs the shared access code.
 
 - **Invite link:** `https://<your-site>/signup?code=<SIGNUP_ACCESS_CODE>`. The link fills in the
   code, which is then removed from the address bar. The code is checked on the server, ignoring
@@ -191,6 +191,13 @@ A 3-step stepper (genre or world → setting → optional details) starts a full
 - **Length.** `CYO_SOFT_TURN_CAP` offers "Ready to write the ending?" and `CYO_HARD_TURN_CAP`
   forces the ending. Stories are saved to the reader's account under My Stories.
 
+## Telling readers about AI
+
+Readers are told that AI writes the generated pages before they start (home page card, book page,
+the first choice, and every step of Create Your Own) and while they read (a "Written by AI" label
+where the generated text begins, and a note at the end of the latest page). Keep these in step with
+the terms (`app/terms/page.tsx`).
+
 ## Cost controls and limits
 
 Every new generation goes through `guardGeneration` (`lib/budget/budget.ts`). Reading as written
@@ -222,9 +229,9 @@ changes daily. At Haiku 5.5 prices, $5 a day covers roughly 7,000–10,000 new p
 Every field is an id, a number or a yes/no, so no free text, names or IPs are ever stored. Events
 are batched in the browser and sent with `sendBeacon` when a page is hidden.
 
-**Group codes.** A facilitator taps "Have a group code?" in the footer and enters a code such as
-`LIB-OCT20` or `MS-ENG-P3`. Every event from that device is then tagged with it, so pilot groups
-can be compared without collecting names.
+**Group codes.** Events can be tagged with a device's group code, such as `LIB-OCT20`, so groups can
+be compared without collecting names. Nothing in the app sets a code any more (the footer option was
+removed); devices that saved one earlier keep sending it.
 
 **Admin page.** `/admin/stats` is protected by `ADMIN_PASSWORD`. Sign-in uses a signed, httpOnly
 cookie (signed with `APP_SECRET`) that lasts 8 hours. The page shows sessions, active time, words
@@ -290,8 +297,9 @@ All runtime prompts live in `lib/prompts/`, each a documented function that retu
       profiles in `content/books/*/characters.json`.
 - [ ] Decide on `DAILY_BUDGET_USD`. At Haiku 5.5 prices, $5 covers roughly 7,000–10,000 new
       passages.
-- [ ] Set `NEXT_PUBLIC_FEEDBACK_URL`, and give each group a code (e.g. `LIB-OCT20`, `MS-ENG-P3`) to
-      enter under "Have a group code?".
+- [ ] Set `NEXT_PUBLIC_FEEDBACK_URL`.
+- [ ] Finish the terms: fill in `DETAILS` in `app/terms/page.tsx`. Until every value is set, the page
+      shows highlighted blanks and a "Draft" notice.
 - [ ] Try it on an iPad: one book in each mode, plus a Create Your Own story.
 - [ ] Run `npm test` and `npm run test:e2e`.
 

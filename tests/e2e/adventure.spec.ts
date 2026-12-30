@@ -37,6 +37,7 @@ test("book → adventure: the story leaves the original text and keeps going", a
   // The choice says up front that it's one-way.
   const prompt = page.getByTestId("choice-prompt");
   await expect(prompt).toContainText("won't go back to the original");
+  await expect(prompt).toContainText("AI writes each page");
   await prompt.getByRole("listitem").first().getByRole("button").click();
   await expect(page).toHaveURL(/\/story\//);
 });
@@ -53,6 +54,9 @@ test("an adventure is its own story: first page, choices, keep going, undo", asy
   const lead = page.getByTestId("adventure-lead");
   await expect(lead).toContainText("From the book");
   await expect(lead).toContainText(lastOriginal);
+  // Generated pages are labelled, and never passed off as the author's.
+  await expect(page.getByTestId("ai-label")).toHaveText("Written by AI");
+  await expect(page.getByTestId("ai-notice")).toContainText("AI wrote every page");
   await expect(
     page.getByText("✦ An adventure from Alice's Adventures in Wonderland"),
   ).toBeVisible();

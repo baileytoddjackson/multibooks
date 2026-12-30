@@ -202,7 +202,7 @@ export function Stepper() {
         {phase === "writing" && (
           <div aria-live="polite" aria-busy="true">
             <p className="mb-4 text-xs font-semibold tracking-[0.18em] text-plum uppercase">
-              ✦ Your story is being written
+              ✦ AI is writing your story
             </p>
             {streamText ? (
               <div className="prose-book">
@@ -456,7 +456,10 @@ export function Stepper() {
           </div>
         )}
 
-        <div className="mt-8 flex items-center justify-between gap-3">
+        <p className="mt-6 text-sm text-ink-soft" data-testid="ai-notice">
+          AI writes this story from your ideas and choices.
+        </p>
+        <div className="mt-4 flex items-center justify-between gap-3">
           {step > 0 ? (
             <button
               type="button"

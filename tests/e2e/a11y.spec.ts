@@ -42,6 +42,11 @@ test("all books page and the open Account menu", async ({ page }) => {
   await expectAccessible(page, "account menu open");
 });
 
+test("terms and conditions", async ({ page }) => {
+  await page.goto("/terms");
+  await expectAccessible(page, "terms");
+});
+
 test("book page", async ({ page }) => {
   await page.goto("/book/odyssey");
   await expectAccessible(page, "book page");

@@ -51,18 +51,21 @@ test("choosing a book offers both reading modes", async ({ page }) => {
     "href",
     "/read/wizard-of-oz?mode=canon",
   );
+  await expect(page.getByTestId("mode-adventure")).toContainText("written by AI");
+  await expect(page.getByTestId("mode-canon")).not.toContainText("AI");
   await expect(page.getByTestId("mode-adventure")).toHaveAttribute(
     "href",
     "/read/wizard-of-oz?mode=adventure",
   );
 });
 
-test("session code can be saved without any personal info", async ({ page }) => {
+test("the footer links to the terms and has no group code option", async ({ page }) => {
   await page.goto("/");
-  await page.getByRole("button", { name: "Have a group code?" }).click();
-  await page.getByLabel("Group code").fill("lib-oct20");
-  await page.getByRole("button", { name: "Save" }).click();
-  await expect(page.getByRole("button", { name: "Group code: LIB-OCT20" })).toBeVisible();
+  const footer = page.getByRole("contentinfo");
+  await expect(footer.getByText(/group code/i)).toHaveCount(0);
+  await footer.getByRole("link", { name: "Terms and conditions" }).click();
+  await expect(page).toHaveURL(/\/terms$/);
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Terms and conditions");
 });
 
 test("start a new story: four books, a link to all books, and Create your own", async ({
@@ -72,6 +75,7 @@ test("start a new story: four books, a link to all books, and Create your own", 
   const start = page.getByRole("region", { name: "Start a new story" });
   await expect(start.getByRole("listitem")).toHaveCount(4);
   await expect(page.getByTestId("create-card")).toContainText("Create your own story");
+  await expect(page.getByTestId("create-card")).toContainText("AI writes the pages");
 
   await start.getByRole("link", { name: "View all books" }).click();
   await expect(page).toHaveURL(/\/books$/);
