@@ -8,6 +8,7 @@ export const SESSION_COOKIE = "mb_session";
 export const PUBLIC_PATHS = [
   "/login",
   "/signup",
+  "/terms",
   "/api/auth/",
   "/api/events",
   "/admin",

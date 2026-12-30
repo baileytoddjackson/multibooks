@@ -26,6 +26,12 @@ test("signed-out readers are sent to sign in, then back where they were going", 
   await expect(page).toHaveURL(/\/book\/alice$/);
 });
 
+test("the terms can be read without signing in", async ({ page }) => {
+  await page.goto("/terms");
+  await expect(page).toHaveURL(/\/terms$/);
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Terms and conditions");
+});
+
 test("APIs refuse signed-out requests", async ({ request }) => {
   expect((await request.get("/api/me")).status()).toBe(401);
   const detour = await request.post("/api/detour", { data: {} });

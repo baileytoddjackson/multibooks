@@ -47,7 +47,14 @@ describe("crypto helpers", () => {
 
 describe("routing rules", () => {
   it("knows which paths are public", () => {
-    for (const p of ["/login", "/signup", "/api/auth/login", "/api/events", "/admin/stats"]) {
+    for (const p of [
+      "/login",
+      "/signup",
+      "/terms",
+      "/api/auth/login",
+      "/api/events",
+      "/admin/stats",
+    ]) {
       expect(isPublicPath(p)).toBe(true);
     }
     for (const p of ["/", "/book/alice", "/api/me", "/api/detour", "/loginx", "/signups"]) {

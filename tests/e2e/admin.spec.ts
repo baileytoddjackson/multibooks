@@ -1,11 +1,13 @@
 import { expect, test } from "./fixtures";
 
 test("reader activity shows up in password-protected admin stats", async ({ page }) => {
-  // Tag this device with a group code, then do a little reading.
+  // A device that saved a group code earlier (the app no longer has a way to enter one) still
+  // sends it. Then do a little reading.
+  await page.addInitScript(() => {
+    const session = { anonId: "e2e-admin-device", sessionCode: "E2E-ADMIN", createdAt: Date.now() };
+    localStorage.setItem("multibooks:v1:session", JSON.stringify(session));
+  });
   await page.goto("/");
-  await page.getByRole("button", { name: "Have a group code?" }).click();
-  await page.getByLabel("Group code").fill("E2E-ADMIN");
-  await page.getByRole("button", { name: "Save" }).click();
   await page.getByTestId("book-card-alice").click();
   await page.getByTestId("mode-canon").click();
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Down the Rabbit-Hole");

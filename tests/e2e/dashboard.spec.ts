@@ -57,12 +57,13 @@ test("choosing a book offers both reading modes", async ({ page }) => {
   );
 });
 
-test("session code can be saved without any personal info", async ({ page }) => {
+test("the footer links to the terms and has no group code option", async ({ page }) => {
   await page.goto("/");
-  await page.getByRole("button", { name: "Have a group code?" }).click();
-  await page.getByLabel("Group code").fill("lib-oct20");
-  await page.getByRole("button", { name: "Save" }).click();
-  await expect(page.getByRole("button", { name: "Group code: LIB-OCT20" })).toBeVisible();
+  const footer = page.getByRole("contentinfo");
+  await expect(footer.getByText(/group code/i)).toHaveCount(0);
+  await footer.getByRole("link", { name: "Terms and conditions" }).click();
+  await expect(page).toHaveURL(/\/terms$/);
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Terms and conditions");
 });
 
 test("start a new story: four books, a link to all books, and Create your own", async ({
